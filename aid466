@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$(readlink -f -- "$0")")"
+export AID_UID="$(id -u)" AID_GID="$(id -g)"
+compose() { docker compose "$@"; }
+prepare_workspace() {
+    mkdir -p .workspace/{build,install,log} results .runtime
+    touch .workspace/COLCON_IGNORE results/COLCON_IGNORE
+    chmod 700 .runtime
+    if [[ ! -f .runtime/xauth ]]; then
+        touch .runtime/xauth
+        chmod 600 .runtime/xauth
+    fi
+}
+prepare_display() {
+    prepare_workspace
+    local auth_file="${XAUTHORITY:-$HOME/.Xauthority}"
+    if [[ -n "${DISPLAY:-}" && -r "$auth_file" ]] && command -v xauth >/dev/null; then
+        local cookie tmp_auth
+        cookie="$(xauth -f "$auth_file" nlist "$DISPLAY" 2>/dev/null)"
+        if [[ -n "$cookie" ]]; then
+            tmp_auth="$(mktemp .runtime/xauth.XXXXXX)"
+            printf '%s\n' "$cookie" | sed 's/^..../ffff/' | xauth -f "$tmp_auth" nmerge -
+            chmod 600 "$tmp_auth"
+            mv -- "$tmp_auth" .runtime/xauth
+        fi
+    fi
+}
+require_display() {
+    if [[ -z "${DISPLAY:-}" || ! -s .runtime/xauth ]]; then
+        echo 'X11/XWayland ekranı ve xauth gerekli. Ekransız kullanım için headless komutunu kullanın.' >&2
+        return 1
+    fi
+}
+ensure_up() {
+    prepare_display
+    compose up -d --no-build ros
+}
+ensure_sim_stopped() {
+    if compose exec -T ros pgrep -x gzserver >/dev/null; then
+        echo 'Simülasyon zaten çalışıyor. Önce simülasyon terminalinde Ctrl+C veya ./aid466 stop kullanın.' >&2
+        return 1
+    fi
+}
+container_exec() {
+    local -a arguments=(exec)
+    if [[ ! -t 0 || ! -t 1 ]]; then arguments+=(-T); fi
+    compose "${arguments[@]}" ros /usr/local/bin/aid-entrypoint "$@"
+}
+prepare_sim_args() {
+    SIM_ARGS=()
+    for arg in "$@"; do
+        if [[ "$arg" == world:=* ]]; then
+            local world="${arg#world:=}"
+            if [[ -z "$world" ]]; then echo 'World dosyası adı boş olamaz.' >&2; return 1; fi
+            if [[ "$world" != /* ]]; then
+                world="/home/ros/ros2_ws/src/following_study/worlds/$world"
+            fi
+            arg="world:=$world"
+        fi
+        SIM_ARGS+=("$arg")
+    done
+}
+run() { ensure_up; container_exec "$@"; }
+case "${1:-help}" in
+    build)
+        prepare_display
+        compose build ros
+        ensure_up
+        container_exec colcon build --symlink-install --packages-select following_study --cmake-args -DCMAKE_BUILD_TYPE=Release
+        ;;
+    up) ensure_up ;;
+    shell) run bash ;;
+    sim)
+        shift; prepare_sim_args "$@"; prepare_display; require_display
+        ensure_up; ensure_sim_stopped
+        container_exec ros2 launch following_study simulation.launch.py "${SIM_ARGS[@]}"
+        ;;
+    headless)
+        shift; prepare_sim_args "$@"; ensure_up; ensure_sim_stopped
+        container_exec xvfb-run -a -s '-screen 0 1280x720x24' ros2 launch following_study simulation.launch.py gui:=false "${SIM_ARGS[@]}"
+        ;;
+    gap)
+        if [[ "$#" -ne 2 || ! "$2" =~ ^(0\.6|1\.2|2\.0)$ ]]; then
+            echo 'Kullanım: ./aid466 gap 0.6|1.2|2.0' >&2; exit 1
+        fi
+        run ros2 param set /follower_node target_gap "$2"
+        ;;
+    walk) run ros2 service call /person/set_walking std_srvs/srv/SetBool '{data: true}' ;;
+    pause) run ros2 service call /person/set_walking std_srvs/srv/SetBool '{data: false}' ;;
+    panel) prepare_display; require_display; run python3 /home/ros/ros2_ws/src/following_study/scripts/demo_panel.py ;;
+    stills) shift; run ros2 run following_study capture_stills.py "$@" ;;
+    video) shift; run ros2 run following_study record_clip.py "$@" ;;
+    exec) shift; run "$@" ;;
+    verify) ensure_up; compose exec -T ros /usr/local/bin/aid-entrypoint python3 - < tools/verify_runtime.py ;;
+    verify-hospital)
+        shift; ensure_up; ensure_sim_stopped
+        container_exec xvfb-run -a -s '-screen 0 1280x720x24' ros2 run following_study verify_hospital_tracking.py "$@"
+        ;;
+    stop) compose down ;;
+    status) compose ps ;;
+    logs) compose logs --tail 100 ;;
+    help|--help|-h) cat <<'HELP'
+Kullanım: ./aid466 KOMUT
+  build               Docker imajını ve ROS paketini derle
+  sim ...             Gazebo aç: sim world:=hospital_world.world target_gap:=1.2
+  headless ...        Simülasyonu Xvfb ile ekransız çalıştır
+  gap 0.6|1.2|2.0     Açık simülasyonun hedef mesafesini değiştir
+  walk / pause        Hastane sahnesindeki kişiyi yürüt / durdur
+  panel               Üç mesafe düğmeli demo paneli
+  video --gap 1.2     Açık simülasyondan arka kamera kaydı al
+  stills              Eski koridor fotoğraf betiği; README sınırlamalarını okuyun
+  shell / exec ...    Konteyner terminali / tek komut
+  verify              Açık, 1.2 m hedefli eski koridoru kontrol et
+  verify-hospital --gap 1.2 [--camera-traffic]
+                      Ayrı bir hastane koşusu başlatıp ölç; açık simülasyon olmamalı
+  up / status / logs  Konteyneri hazırla / durumu göster / logları göster
+  stop                Konteyneri kapat; kaynakları ve sonuçları koru
+HELP
+        ;;
+    *) echo 'Bilinmeyen komut. ./aid466 help kullanın.' >&2; exit 1 ;;
+esac

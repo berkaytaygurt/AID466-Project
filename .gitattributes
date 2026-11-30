@@ -1,0 +1,12 @@
+# Shell and source files must work on Linux after checkout.
+aid466 text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf whitespace=-blank-at-eol
+
+# Preserve third-party asset bytes and avoid enormous generated-mesh text diffs.
+models/hospital_*/** -whitespace
+models/hospital_*/meshes/*.obj -text -diff
+models/hospital_*/meshes/*.dae -text -diff

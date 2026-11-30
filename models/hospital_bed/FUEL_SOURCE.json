@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "CGMVanguard",
+  "version": 2,
+  "local_folder": "hospital_bed",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/CGMVanguard",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/CGMVanguard",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/CGMVanguard/2/CGMVanguard.zip",
+  "archive_sha256": "f6eb1330fc083c37fbc95b86b90ca2bba0244f237c42e148725f47196b8ecb65",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}

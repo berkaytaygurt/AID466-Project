@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-20 saniyelik birinci şahıs video kaydı.
+30 saniyelik birinci şahıs video kaydı.
 Arka kamera görüntüsünü /person/rear_cam/image_raw'dan alır,
 ffmpeg pipeline ile MP4 olarak yazar.
 """
@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 
-DURATION   = 20.0   # saniye
+DURATION   = 30.0   # saniye
 FPS        = 30
 WIDTH      = 1280
 HEIGHT     = 720

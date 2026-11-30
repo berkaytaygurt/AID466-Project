@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "NurseDesk",
+  "version": 3,
+  "local_folder": "hospital_nurse_desk",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/NurseDesk",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/NurseDesk",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/NurseDesk/3/NurseDesk.zip",
+  "archive_sha256": "d4970ff08cb26cdd110dad167ca6d1b5ff6abba3a7356ca3878c60c9a6fab571",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}

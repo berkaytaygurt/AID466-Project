@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "Chair",
+  "version": 3,
+  "local_folder": "hospital_chair",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/Chair",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Chair",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Chair/3/Chair.zip",
+  "archive_sha256": "5bcf90f8177efdd373cf8099209372e6c13179113320db0a24c6f5f573a11e33",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}

@@ -20,8 +20,8 @@ import tkinter as tk
 from tkinter import font as tkfont
 from PIL import Image as PILImage, ImageTk
 
-DISTANCES    = [0.6, 0.9, 1.2, 1.5, 2.0]
-PERSON_SPEED = 0.8
+DISTANCES    = [0.6, 1.2, 2.0]
+PERSON_SPEED = 0.6
 CAM_W, CAM_H = 480, 270
 UPDATE_MS    = 100   # 10 fps
 
@@ -76,7 +76,16 @@ class DemoNode(Node):
             ['ros2', 'param', 'set', '/follower_node', 'target_gap', str(gap)],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    def _set_follower_enabled(self, enabled):
+        # The hospital controller is owned by the launch file, not by this panel.
+        subprocess.Popen(
+            ['ros2', 'param', 'set', '/follower_node', 'enabled', str(enabled).lower()],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
     def start_follower(self):
+        if 'follower_node' in self.get_node_names():
+            self._set_follower_enabled(True)
+            return
         if self._follower_proc and self._follower_proc.poll() is None:
             return
         cmd = ['ros2', 'run', 'following_study', 'follower_node',
@@ -89,6 +98,8 @@ class DemoNode(Node):
             cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def stop_follower(self):
+        if 'follower_node' in self.get_node_names():
+            self._set_follower_enabled(False)
         if self._follower_proc and self._follower_proc.poll() is None:
             self._follower_proc.terminate()
         self._robot_stop.publish(Twist())

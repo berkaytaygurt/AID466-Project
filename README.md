@@ -1,195 +1,204 @@
-# following_study
+# AID466 — Hastane Koridorunda İnsan Takip Simülasyonu
 
-ROS 2 Humble + Gazebo Classic 11 simülasyonu.
+ROS 2 Humble ve Gazebo Classic 11 üzerinde, yürüyen bir insanı farklı mesafelerden takip eden MARBLE HD2 robot simülasyonu. Bu depo, [Kaan0116/AID466-Project](https://github.com/Kaan0116/AID466-Project) projesinin hastane ortamı, dönüşlü rota ve Docker kurulumu eklenmiş fork'udur.
 
-**Araştırma sorusu:** "Kişi takip eden bir robotun takip mesafesinin konfor ve algılanan güvenlik üzerindeki etkisi"
+Araştırma amacı: **takip mesafesinin insanın konfor ve algılanan güvenliği üzerindeki etkisini incelemek için tutarlı görüntüler üretmek.** Takip hedefleri **0,6 / 1,2 / 2,0 m** olarak seçilebilir.
 
-Bir robot, koridorda yürüyen bir kişiyi belirli bir mesafeden takip eder. Farklı mesafeler için birinci şahıs kamera görüntüleri toplanır.
+![L biçimindeki hastane ortamı](docs/images/hospital-overview.png)
 
----
+## Bu fork'ta neler var?
 
-## Gereksinimler
+- Resepsiyon, bekleme alanı, hasta odaları ve tıbbi ekipmanlar içeren, üstü açık hastane katı.
+- Koridor sonunda 90° sola dönüp ikinci koridor boyunca ilerleyen animasyonlu insan.
+- MARBLE görsellerine eklenmiş hareketli 2B taban, çarpışma geometrileri ve odometri.
+- İnsanın geçtiği konum izini izleyen yön kontrolü ve mesafe kontrolü.
+- Baş referansını takip eden, göz hizasında ve hafif aşağı bakan arka kamera.
+- Üç mesafe düğmesi, kamera görünümü ve yürüt/durdur kontrolleri bulunan panel.
+- Kaynak koduna bağlanan, sonuçları bilgisayarda tutan Docker kurulumu.
+- Orijinal düz koridor sahnesi ve yardımcı betikler.
 
-### İşletim Sistemi
-Ubuntu 22.04 (Jammy)
+## Hızlı başlangıç
 
-### ROS 2 ve Gazebo
-```bash
-# ROS 2 Humble (zaten yüklü değilse)
-sudo apt-get install -y ros-humble-desktop
-
-# Gazebo Classic 11 + ROS 2 köprüsü
-sudo apt-get install -y gazebo ros-humble-gazebo-ros-pkgs
-
-# Ek ROS bağımlılıkları
-sudo apt-get install -y \
-  ros-humble-cv-bridge \
-  ros-humble-robot-state-publisher \
-  ros-humble-xacro
-
-# Python bağımlılıkları
-sudo apt-get install -y python3-opencv python3-matplotlib ffmpeg xvfb
-```
-
-### Python paketleri (pip)
-```bash
-pip3 install transforms3d
-```
-
----
-
-## Kurulum
+Gereksinimler: **Linux, Docker Engine, Docker Compose v2 veya sonrası**. Grafik arayüz için çalışan X11/XWayland oturumu ve ana sistemde `xauth` gerekir. Kurulum Linux x86_64 üzerinde denenmiştir. ROS ve Gazebo konteyner içine kurulur.
 
 ```bash
-# 1. Çalışma alanına kopyala
-cd ~/ros2_ws/src
-git clone <repo_url> following_study
-
-# 2. Derle
-cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
-colcon build --packages-select following_study --cmake-args -DCMAKE_BUILD_TYPE=Release
-
-# 3. Ortamı yükle
-source ~/ros2_ws/install/setup.bash
+git clone https://github.com/EfeDogan/AID466-Project.git
+cd AID466-Project
+./aid466 build
+./aid466 sim world:=hospital_world.world target_gap:=1.2
 ```
 
----
+İlk derlemede birkaç GB'lık temel imaj ve bağımlılıklar indirilir. Docker'ın mevcut kullanıcınızla çalışabildiğini `docker info` ve `docker compose version` ile kontrol edebilirsiniz. `xauth` eksikse Ubuntu'da `sudo apt-get install xauth` ile kurulur.
 
-## Paket Yapısı
+İnsan başlangıçta 3 simülasyon saniyesi bekler, ardından yürür. Köşede **sola döner**, ikinci koridorun sonuna ulaşınca durur. Rota döngü yapmaz. Robot seçili mesafeye yaklaşarak insanı takip eder.
 
-```
-following_study/
-├── config/
-│   └── follower_params.yaml      # Kontrol parametreleri
-├── following_study/
-│   └── follower_node.py          # P-kontrolcü ROS 2 node'u
-├── launch/
-│   ├── simulation.launch.py      # Ana simülasyon launcher
-│   └── capture_stills.launch.py  # Fotoğraf çekme launcher
-├── models/
-│   └── person/                   # Kişi Gazebo modeli (silindir+küre)
-│       ├── model.config
-│       └── model.sdf
-├── scripts/
-│   ├── capture_stills.py         # 7 farklı mesafe için fotoğraf çeker
-│   ├── record_clip.py            # 20 s birinci şahıs video kaydeder
-│   └── evaluate_system.py        # Sistem değerlendirmesi (RMSE, çarpışma)
-├── urdf/
-│   └── robot.urdf.xacro          # Jackal benzeri diferansiyel sürücü robot
-└── worlds/
-    └── corridor.world            # 30m × 2.4m × 2.8m nötr koridor
-```
-
----
-
-## Hızlı Başlangıç
-
-### 1. Sadece simülasyonu başlat (elle test için)
+Kapatmak için simülasyon terminalinde **Ctrl+C** kullanın. Konteyneri tamamen kapatmak için:
 
 ```bash
-source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
-export GAZEBO_MODEL_PATH=$(ros2 pkg prefix following_study)/share/following_study/models:$GAZEBO_MODEL_PATH
-
-ros2 launch following_study simulation.launch.py
+./aid466 stop
 ```
 
-Parametreler:
-```bash
-ros2 launch following_study simulation.launch.py target_gap:=1.2 v_person:=0.0
-```
+Kaynak kodu ve sonuçlar korunur. Yeni koşu için aynı `sim` komutunu yeniden çalıştırın. Açık simülasyon varken ikinci bir kopya başlatılmaz.
 
-### 2. Fotoğraf çekme (STEP 5)
-
-Önce simülasyonu başlat, ardından (ayrı terminalde):
+### Ekransız kullanım
 
 ```bash
-source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
-
-python3 $(ros2 pkg prefix following_study)/share/following_study/scripts/capture_stills.py
+./aid466 headless world:=hospital_world.world target_gap:=1.2
 ```
 
-**Çıktılar** `~/ros2_ws/results/stills/` altında:
-- `rear_gap_0.4m.png` … `rear_gap_3.0m.png`  — birinci şahıs görüntüler
-- `overview_gap_*.png`                         — genel bakış görüntüleri
-- `contact_sheet.png`                          — tüm resimlerin montajı
-- `capture_log.csv`                            — hedef / gerçek mesafe / tolerans
+Bu komut, kamera sensörleri için konteyner içinde Xvfb kullanır. Grafik pencere açılmaz. Docker ayarları varsayılan olarak Mesa yazılımsal çizimini kullanır; GPU erişimi gerektirmez. NVIDIA hızlandırması bu depoda yapılandırılmamıştır.
 
-### 3. Video kaydı (STEP 6)
+## Mesafe, yürüyüş ve panel
 
-Simülasyonu `v_person:=1.0` ile başlat, ardından:
+Simülasyon açıkken ikinci terminalde, depo kökünde çalıştırın:
 
 ```bash
-python3 $(ros2 pkg prefix following_study)/share/following_study/scripts/record_clip.py \
-  --gap 1.2
+./aid466 gap 0.6
+./aid466 gap 1.2
+./aid466 gap 2.0
+./aid466 pause
+./aid466 walk
+./aid466 panel
 ```
 
-Desteklenen mesafeler: 0.6, 1.2, 2.0 m  
-Çıktı: `~/ros2_ws/results/videos/clip_gap_1.2m.mp4`
+Her `gap` komutu kontrolcünün hedefini anında değiştirir. `pause` / `walk` insanı durdurur ve devam ettirir. İnsan dururken daha büyük bir mesafe seçildiğinde robot yavaşça geri giderek aralığı açabilir.
 
-### 4. Sistem değerlendirmesi (STEP 7)
+Panel açıldığında insan durur. Bir mesafe seçip **Follower** ve **Yürüt** düğmelerini kullanın. Follower düğmesi var olan hastane kontrolcüsünü kullanır; ikinci kontrolcü oluşturmaz. Panel kapanırken insan ve hastane kontrolcüsü durdurulur. Tekrar kullanmak için paneli açıp bu düğmelerle etkinleştirin.
+
+`walk`, bitmiş rotayı başa sarmaz. Rotayı tekrar yürütmek için simülasyonu kapatıp yeniden başlatın.
+
+**Takip için `preview:=true` vermeyin.** Bu seçenek yalnızca ortamı göstermek içindir ve kontrolcüyü kapatır.
+
+## Kamera ve hız ayarları
+
+Ayarlar [worlds/hospital_world.world](worlds/hospital_world.world) içindeki `hospital_actor` eklentisinde bulunur:
+
+```xml
+<speed>.6</speed>
+<start_delay>3</start_delay>
+<camera_eye_offset>.12</camera_eye_offset>
+<camera_back_offset>.10</camera_back_offset>
+<camera_pitch>0.17453292519943295</camera_pitch>
+```
+
+| Parametre | Anlamı |
+|---|---|
+| `speed` | Varsayılan yürüyüş hızı, m/s. Bu kopyada kullanıcının son ayarı **0,6 m/s** korunmuştur. |
+| `start_delay` | Yürüyüş öncesi bekleme, simülasyon saniyesi. |
+| `camera_eye_offset` | `Head` iskelet referansından yukarı göz seviyesi ofseti, metre. |
+| `camera_back_offset` | Başın arkasına doğru kamera ofseti, metre. |
+| `camera_pitch` | Aşağı bakış açısı, radyan. `0` yatay, `0.1745` yaklaşık 10°. |
+
+Kamera bu modelde yaklaşık **1,66 m** yüksektedir. `person_camera_rig` sensörünün `horizontal_fov` alanı **1.92 radyan**, yaklaşık **110°** görüş açısıdır. Kamera pozu her karede eklenti tarafından güncellendiğinden açı ayarı için eklentinin `camera_pitch` değerini kullanın.
+
+**Panel kendi hızını gönderir:** [scripts/demo_panel.py](scripts/demo_panel.py) içindeki `PERSON_SPEED = 0.8`, panelde Yürüt seçiliyken world dosyasındaki başlangıç hızının yerine geçer. Panel ile farklı hız istiyorsanız bu değeri değiştirip paneli yeniden açın.
+
+World ayarları için sahneyi yeniden başlatmak yeterlidir. C++ eklentisi veya yeni dosyalar değiştiğinde:
 
 ```bash
-python3 $(ros2 pkg prefix following_study)/share/following_study/scripts/evaluate_system.py \
-  --gaps 0.6 1.2 2.0 --reps 10
+./aid466 stop
+./aid466 build
+./aid466 sim world:=hospital_world.world target_gap:=1.2
 ```
 
-Çıktı: `~/ros2_ws/results/eval/eval_results.csv` + gap-zaman grafikleri
+![Baş hizasındaki kameradan kayıt örneği](docs/images/head-camera.png)
 
----
+## Video ve diğer çıktılar
 
-## Headless (Ekransız) Çalıştırma
+Simülasyon açıkken ikinci terminalde:
 
 ```bash
-# Sanal ekran oluştur
-export DISPLAY=:99
-Xvfb :99 -screen 0 1280x720x24 &
-
-# Sonra normal komutları çalıştır
-ros2 launch following_study simulation.launch.py
+./aid466 video --gap 1.2
 ```
 
----
+Çıktı: **`results/videos/clip_gap_1.2m.mp4`**. Betik `/person/rear_cam/image_raw` akışını kaydeder. **Aynı isimli dosyanın üzerine yazar.** `--gap` yalnızca dosya adını ve görüntü etiketini belirler; robotun hedefini değiştirmez. Önce `./aid466 gap 1.2` ile hedefi ayarlayın.
 
-## Parametreler
+Kayıt süresi [scripts/record_clip.py](scripts/record_clip.py) içindeki `DURATION = 30.0` değeridir. Mevcut betik kareleri sabit **30 FPS** ile kodlar; hastane kamerası **10 Hz** yayınlar. Bu nedenle video, toplanan duvar saati süresinden kısa ve hızlı oynayabilir. Kare zamanlaması henüz düzeltilmemiştir; araştırma verisi üretmeden önce bu farkı hesaba katın. Veri akışı kesildiğinde başarı raporunun dosya içeriğini doğrulaması da geliştirmeye açıktır.
 
-| Parametre     | Varsayılan | Açıklama                                   |
-|---------------|------------|--------------------------------------------|
-| `target_gap`  | 1.2 m      | Hedef takip mesafesi (robot önü–kişi arkası)|
-| `kp_gap`      | 4.0        | Mesafe hatası → hız kazancı                |
-| `kp_heading`  | 2.0        | Yön hatası → açısal hız kazancı            |
-| `v_max`       | 1.5 m/s    | Maksimum ileri hız                         |
-| `v_person`    | 0.0 m/s    | Kişi hızı (0=statik, 1.0=yürüme)          |
+Fotoğraf serisi `capture_stills.py` ve araştırma değerlendirmesi `evaluate_system.py` orijinal projeden gelir. **Hastane actor/robot akışına uçtan uca uyarlanmış değillerdir.** Fotoğraf betiği kendi follower sürecini başlattığından açık kontrolcüyle doğrudan beraber kullanmayın.
 
----
+## Diğer world dosyaları
 
-## Önemli Topikler
+```bash
+# Orijinal düz koridor
+./aid466 sim world:=corridor.world target_gap:=1.2
 
-| Topik                           | Tür               | Açıklama                       |
-|---------------------------------|-------------------|--------------------------------|
-| `/person/rear_cam/image_raw`    | sensor_msgs/Image | Birinci şahıs kamera           |
-| `/overview_cam/image_raw`       | sensor_msgs/Image | Genel bakış kamerası           |
-| `/person/odom`                  | nav_msgs/Odometry | Kişi ground-truth pozisyonu    |
-| `/robot/odom`                   | nav_msgs/Odometry | Robot ground-truth pozisyonu   |
-| `/follower/gap`                 | std_msgs/Float64  | Anlık takip mesafesi           |
-| `/follower/gap_error`           | std_msgs/Float64  | Hedef mesafe hatası            |
-| `/follower/steady`              | std_msgs/Bool     | Kararlı hal bayrağı (±0.04m, 2s)|
-| `/scan`                         | sensor_msgs/LaserScan | 2D LiDAR                  |
-| `/cmd_vel`                      | geometry_msgs/Twist   | Robot hız komutu          |
+# Kaydedilmiş alternatif koridor
+./aid466 sim world:=new_corridor.world
+```
 
----
+Yeni `.world` dosyasını `worlds/` içine koyup `world:=dosya.world` ile seçebilirsiniz. Yeni world için tekrar derleme gerekmez; başlatıcı kaynak klasörüne doğrudan erişir. Kayıtlı world içinde `study_robot` veya `person` varsa aynı varlık yeniden eklenmez. Gerekirse `spawn_robot:=false` / `spawn_person:=false` ile elle kontrol edin.
 
-## Bilinen Sınırlamalar
+Hastane eklentisini içeren world otomatik olarak yeni 2B kontrolcüyü seçer. Orijinal world eski kontrolcüyü kullanır. `v_person` argümanı eski kontrolcüye aittir; hastane actor hızı yukarıdaki `speed` ayarı veya panelden yönetilir.
 
-- Kişi modeli basit geometri (silindir + küre) — actor değil.
-- P-kontrolcü, kişi yürürken hafif osilasyon gösterebilir; `kp_gap` arttırılabilir.
-- Headless modda GPU olmadan render kalitesi düşük ama görüntüler işlevsel.
-- Stills çekimi için Gazebo'nun önceden ayakta olması gerekiyor.
+## Kod yapısı ve geliştirmeye devam etme
 
----
+```text
+.
+├── aid466 / compose.yaml / Dockerfile   # Docker kurulumu ve günlük komutlar
+├── worlds/hospital_world.world          # Hastane, rota ve kamera parametreleri
+├── src/hospital_actor_plugin.cpp        # Actor animasyonu, odometri, baş kamerası
+├── following_study/hospital_follower.py # 2B rota/mesafe kontrolcüsü
+├── following_study/follower_node.py     # Orijinal düz koridor kontrolcüsü
+├── models/hospital_*/                   # Yerel Fuel modelleri ve kaynak bilgileri
+├── scripts/demo_panel.py                # Üç mesafeli arayüz
+├── scripts/record_clip.py               # MP4 kayıt betiği
+├── scripts/verify_hospital_tracking.py  # Bir tam rotanın bağımsız ölçümü
+├── tools/                              # Sahne üretimi ve koridor doğrulaması
+├── HOSPITAL_ASSETS.md                   # Model kaynakları/lisanslar/uyarlamalar
+└── docs/                               # Görseller, doğrulama notu ve eski README
+```
 
-## Lisans
+Depo kökü aynı zamanda `following_study` ROS paketidir. Docker, depoyu `/home/ros/ros2_ws/src/following_study` içine bağlar. Derlemeler `.workspace/`, sonuçlar `results/`, geçici ekran yetkisi `.runtime/` içinde kalır; bunlar Git'e alınmaz.
 
-MIT
+```bash
+./aid466 shell
+# Konteyner içinde ROS ve paket ortamı hazırdır:
+ros2 node list
+ros2 topic echo /follower/gap
+```
+
+Tek komut için `./aid466 exec ros2 topic list` kullanın. Kaynakları kendi editörünüzle düzenleyin; Python modülleri symlink kurulumu ile kaynaktan okunur. C++ ve CMake değişikliklerinde `./aid466 build` gerekir.
+
+`tools/generate_hospital_world.py` mevcut world'ü ezmeyi reddeder; temel sahneyi yeniden üretmek içindir. `tools/update_hospital_tracking.py` mevcut hastane world'ünü ve MARBLE modelini düzenler. Elle yaptığınız sahne değişikliklerini commit etmeden bu üretim araçlarını çalıştırmayın.
+
+Katkı için yeni bir Git branch açın, değişikliği aşağıdaki testlerle doğrulayın ve fork üzerinden pull request hazırlayın. Orijinal projenin eski yönergeleri [docs/UPSTREAM_README.md](docs/UPSTREAM_README.md) içinde korunmuştur; bu README güncel Docker/hastane akışıdır.
+
+## Konular ve mesafenin anlamı
+
+| Konu | İçerik |
+|---|---|
+| `/person/odom` | İnsanın dünya koordinatı, yönü ve hızı |
+| `/robot/odom` | MARBLE planar taban odometrisi |
+| `/cmd_vel` | Robotun hız komutu |
+| `/person/cmd_vel` | Actor hızını değiştirir; negatif hız 0'a, 1.2 m/s üstü 1.2'ye sınırlanır |
+| `/follower/gap`, `/follower/gap_error`, `/follower/steady` | Takip mesafesi, hata ve kararlılık |
+| `/person/rear_cam/image_raw` | Baş hizasındaki arka kamera, 1280×720, 10 Hz |
+| `/overview_cam/image_raw` | Genel görünüş, 1 Hz |
+| `/hospital/corridor/image_raw` | Sabit koridor kamerası, 1 Hz |
+
+```text
+gap = yatay merkezler arası uzaklık − 0.70 m robot ileri referansı − 0.225 m kişi referansı
+```
+
+Bu, gövde referans mesafesidir; animasyonlu ağların en yakın yüzey noktaları hesaplanmaz. Takip simülasyonun ground-truth odometrisini kullanır. Görüntüden kişi algılama, genel engelden kaçınma ve fiziksel palet/süspansiyon modeli bu kapsamda yoktur. Robot, yerçekimi kapalı 2B planar hız tabanı ile modellenir.
+
+## Doğrulama
+
+İmaj ve kaynakları derledikten sonra, açık simülasyon yokken:
+
+```bash
+./aid466 verify-hospital --gap 0.6
+./aid466 verify-hospital --gap 1.2 --camera-traffic
+./aid466 verify-hospital --gap 2.0
+```
+
+Her komut kendi koşusunu başlatıp bitirir; `results/hospital_tracking/gap_*/` içine CSV, metrikler ve launch logu yazar. Başlangıçtaki yaklaşma evresi sonrası düz koridor, dönüş ve ikinci koridor hataları ayrı değerlendirilir. Mesafe ölçümünde farklı zamanlara ait odometri örneklerinin karışması önlenir. `/follower/gap` zaman damgasız `Float64` olduğundan bu yayınla anlık eşitlik karşılaştırması yalnızca tanılama bilgisidir; kabul ölçütü zaman eşleşmeli konumlardan hesaplanan hatadır. Daha kesin telemetri eşleştirmesi için zaman damgalı bir metrik mesajı eklenebilir.
+
+Eski koridoru `target_gap:=1.2` ile açık tutup ayrı terminalde `./aid466 verify` çalıştırabilirsiniz.
+
+Önceki tam rota ve kamera kontrollerinin kapsamı ile bu fork'un temiz kurulum kontrolü [docs/VALIDATION.md](docs/VALIDATION.md) içinde kayıtlıdır. Bir simülasyon testinin geçmesi gerçek robot üzerinde doğrulama anlamına gelmez.
+
+## Model kaynakları ve lisanslar
+
+Proje kodu upstream `package.xml` ve README'de MIT olarak belirtilmiştir. Fuel modelleri kendi lisanslarını korur: Walking actor CC0; OpenRobotics modelleri CC BY 4.0. Kaynak, sürüm, indirme hash'i ve yerel uyarlamalar [HOSPITAL_ASSETS.md](HOSPITAL_ASSETS.md), [config/hospital_assets.json](config/hospital_assets.json) ve modellerin `FUEL_SOURCE.json` dosyalarındadır. Model dosyaları depoda bulunduğundan sahneyi açarken Fuel'den yeniden indirme gerekmez.

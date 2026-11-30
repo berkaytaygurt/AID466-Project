@@ -41,8 +41,8 @@
     <!-- GUI kamera -->
     <gui fullscreen="0">
       <camera name="user_camera">
-        <!-- Koridor girişinde, göz hizasında, içeri bakıyor -->
-        <pose>-1 0 1.6 0 0.05 0</pose>
+        <!-- Koridorun içinde; robot ve kişiye yukarıdan bakıyor. -->
+        <pose>5 1.0 2.3 0 0.25 -0.2</pose>
         <view_controller>orbit</view_controller>
       </camera>
     </gui>

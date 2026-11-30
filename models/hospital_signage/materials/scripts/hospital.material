@@ -1,0 +1,27 @@
+material Hospital/reception
+{
+ technique { pass { lighting off
+ texture_unit { texture reception.png }
+ } }
+}
+
+material Hospital/ward101
+{
+ technique { pass { lighting off
+ texture_unit { texture ward101.png }
+ } }
+}
+
+material Hospital/ward102
+{
+ technique { pass { lighting off
+ texture_unit { texture ward102.png }
+ } }
+}
+
+material Hospital/ward103
+{
+ technique { pass { lighting off
+ texture_unit { texture ward103.png }
+ } }
+}

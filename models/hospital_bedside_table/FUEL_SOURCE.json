@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "BedsideTable",
+  "version": 2,
+  "local_folder": "hospital_bedside_table",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/BedsideTable",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/BedsideTable",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/BedsideTable/2/BedsideTable.zip",
+  "archive_sha256": "3d73df3e65ba665f9ad44632d5fcedcb24ecca26b9f96cb1964374262b038bfb",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}

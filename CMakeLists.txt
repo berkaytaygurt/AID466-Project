@@ -4,6 +4,19 @@ project(following_study)
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(xacro REQUIRED)
+find_package(gazebo REQUIRED)
+find_package(gazebo_ros REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+add_library(hospital_actor_plugin SHARED src/hospital_actor_plugin.cpp)
+target_compile_features(hospital_actor_plugin PUBLIC cxx_std_17)
+target_include_directories(hospital_actor_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(hospital_actor_plugin ${GAZEBO_LIBRARIES})
+ament_target_dependencies(hospital_actor_plugin gazebo_ros rclcpp nav_msgs geometry_msgs std_srvs)
+install(TARGETS hospital_actor_plugin LIBRARY DESTINATION lib)
+install(PROGRAMS following_study/hospital_follower.py DESTINATION lib/${PROJECT_NAME})
 
 # Python paketi kur
 ament_python_install_package(${PROJECT_NAME})
@@ -20,6 +33,7 @@ install(PROGRAMS
   scripts/capture_stills.py
   scripts/record_clip.py
   scripts/evaluate_system.py
+  scripts/verify_hospital_tracking.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

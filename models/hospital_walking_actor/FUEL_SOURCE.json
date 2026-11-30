@@ -1,0 +1,12 @@
+{
+  "owner": "chapulina",
+  "name": "Walking actor",
+  "version": 2,
+  "local_folder": "hospital_walking_actor",
+  "source": "https://app.gazebosim.org/chapulina/fuel/models/Walking%20actor",
+  "api": "https://fuel.gazebosim.org/1.0/chapulina/models/Walking%20actor",
+  "archive": "https://fuel.gazebosim.org/1.0/chapulina/models/Walking%20actor/2/Walking%20actor.zip",
+  "archive_sha256": "f7d445777525a8d51527cd07dcc580223970c70efb94381b273e107b58a15384",
+  "license": "Creative Commons Zero v1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+}

@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "Nurse",
+  "version": 2,
+  "local_folder": "hospital_nurse",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/Nurse",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Nurse",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Nurse/2/Nurse.zip",
+  "archive_sha256": "665e6a4af2462c60dc45ee54d202057c48b6b64eaf3d7fd97c7d0d54236cffc0",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}

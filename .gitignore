@@ -25,3 +25,10 @@ results/
 .idea/
 *.swp
 *~
+
+# Local Docker state and display credentials
+.workspace/
+.runtime/
+.env
+.env.*
+*.xauth

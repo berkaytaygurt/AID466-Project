@@ -1,0 +1,33 @@
+{
+  "target_gap": 2.0,
+  "mission_completed": true,
+  "samples": 447,
+  "camera_messages": {},
+  "straight": {
+    "samples": 95,
+    "rmse": 0.011284587879896106,
+    "max_abs_error": 0.020728655729320256
+  },
+  "turn": {
+    "samples": 95,
+    "rmse": 0.01690419702503875,
+    "max_abs_error": 0.038659851668025436
+  },
+  "second_corridor": {
+    "samples": 160,
+    "rmse": 0.009030899419710092,
+    "max_abs_error": 0.01915233858434151
+  },
+  "final_gap": 1.9811008776523704,
+  "person_final_xy": [
+    24.0,
+    20.0
+  ],
+  "robot_final_xy": [
+    23.999999983127587,
+    17.09389912234763
+  ],
+  "max_cross_track": 0.015609525455005269,
+  "reported_gap_agrees": true,
+  "passed": true
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="BedsideTable">
+    <link name="body">
+      <pose>0 0 0 0 0 -1.5708</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_bedside_table/meshes/BedsideTable.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_bedside_table/meshes/BedsideTable_Col.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <static>true</static>
+  </model>
+</sdf>

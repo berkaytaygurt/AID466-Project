@@ -1,0 +1,29 @@
+name: aid466-fork
+services:
+  ros:
+    image: aid466-humble-fork:local
+    build:
+      context: .
+      args:
+        USER_UID: ${AID_UID:-1000}
+        USER_GID: ${AID_GID:-1000}
+    init: true
+    shm_size: 1gb
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /run/aid466/xauth
+      QT_X11_NO_MITSHM: "1"
+      QT_QPA_PLATFORM: xcb
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      ROS_DOMAIN_ID: "46"
+      ROS_LOCALHOST_ONLY: "1"
+      GAZEBO_MODEL_DATABASE_URI: ""
+    volumes:
+      - .:/home/ros/ros2_ws/src/following_study
+      - ./.workspace/build:/home/ros/ros2_ws/build
+      - ./.workspace/install:/home/ros/ros2_ws/install
+      - ./.workspace/log:/home/ros/ros2_ws/log
+      - ./results:/home/ros/ros2_ws/results
+      - ./.runtime:/run/aid466:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    stop_grace_period: 15s

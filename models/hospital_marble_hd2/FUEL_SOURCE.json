@@ -1,0 +1,12 @@
+{
+  "owner": "OpenRobotics",
+  "name": "MARBLE_HD2_VISUALS_ONLY",
+  "version": 3,
+  "local_folder": "hospital_marble_hd2",
+  "source": "https://app.gazebosim.org/OpenRobotics/fuel/models/MARBLE_HD2_VISUALS_ONLY",
+  "api": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/MARBLE_HD2_VISUALS_ONLY",
+  "archive": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/MARBLE_HD2_VISUALS_ONLY/3/MARBLE_HD2_VISUALS_ONLY.zip",
+  "archive_sha256": "bac386edb4847866e20d5759696d8440bb37cb2e49519abe27fa6ef97b7937cf",
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/"
+}
