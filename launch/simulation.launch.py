@@ -20,6 +20,7 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def prepare_world(context):
@@ -78,6 +79,26 @@ def generate_launch_description():
     v_person_arg   = DeclareLaunchArgument('v_person',   default_value='0.0')
     headless_arg   = DeclareLaunchArgument('headless',   default_value='false')
     gui_arg        = DeclareLaunchArgument('gui',        default_value='true')
+    follow_mode_arg = DeclareLaunchArgument('follow_mode', default_value='path',
+                                            choices=['path', 'direct'],
+                                            description='path: kişinin yolu, direct: kişinin o anki konumu')
+    yield_arg      = DeclareLaunchArgument('yield_enabled', default_value='true',
+                                           choices=['true', 'false'],
+                                           description='Robot önünden geçen yayalara yol versin')
+    yield_style_arg = DeclareLaunchArgument('yield_style', default_value='smooth',
+                                            choices=['smooth', 'late'],
+                                            description='smooth: erken ve yumuşak, late: geç ve ani')
+    v_max_arg      = DeclareLaunchArgument('v_max', default_value='1.15',
+                                           description='Hastane robotunun hız sınırı (m/s); hikâye: 2.0')
+    lidar_brake_arg = DeclareLaunchArgument('lidar_brake', default_value='false',
+                                            choices=['true', 'false'],
+                                            description='LiDAR önünde engel görünce robot dursun '
+                                                        '(world:=hospital_lidar.world)')
+    lidar_view_arg = DeclareLaunchArgument('lidar_view', default_value='false',
+                                           choices=['true', 'false'],
+                                           description='LiDAR görüntüsünü ve haritayı pencerede göster')
+    lockstep_arg   = DeclareLaunchArgument('lockstep',   default_value='false',
+                                           description='Video kaydı için true: kamera kare atlamaz')
 
     target_gap = LaunchConfiguration('target_gap')
     v_person   = LaunchConfiguration('v_person')
@@ -99,6 +120,7 @@ def generate_launch_description():
         launch_arguments={
             'world': world_file,
             'verbose': 'false',
+            'lockstep': LaunchConfiguration('lockstep'),
         }.items()
     )
 
@@ -155,7 +177,18 @@ def generate_launch_description():
     hospital_follower = Node(
         package='following_study', executable='hospital_follower.py',
         condition=IfCondition(LaunchConfiguration('run_hospital_controller')),
-        parameters=[{'target_gap': target_gap, 'use_sim_time': True}], output='screen')
+        parameters=[{'target_gap': target_gap, 'use_sim_time': True,
+                     'follow_mode': LaunchConfiguration('follow_mode'),
+                     'yield_style': LaunchConfiguration('yield_style'),
+                     'v_max': ParameterValue(LaunchConfiguration('v_max'), value_type=float),
+                     'lidar_brake': ParameterValue(LaunchConfiguration('lidar_brake'),
+                                                   value_type=bool),
+                     'yield_enabled': ParameterValue(LaunchConfiguration('yield_enabled'),
+                                                     value_type=bool)}], output='screen')
+    lidar_view = Node(
+        package='following_study', executable='lidar_view.py',
+        condition=IfCondition(LaunchConfiguration('lidar_view')),
+        arguments=['--window'], output='screen')
     plugin_path = SetEnvironmentVariable(
         'GAZEBO_PLUGIN_PATH', os.path.join(get_package_prefix('following_study'), 'lib') + ':' +
         os.environ.get('GAZEBO_PLUGIN_PATH', ''))
@@ -168,6 +201,13 @@ def generate_launch_description():
         v_person_arg,
         headless_arg,
         gui_arg,
+        lockstep_arg,
+        follow_mode_arg,
+        yield_arg,
+        yield_style_arg,
+        v_max_arg,
+        lidar_brake_arg,
+        lidar_view_arg,
         model_path,
         plugin_path,
         OpaqueFunction(function=prepare_world),
@@ -177,4 +217,5 @@ def generate_launch_description():
         robot_state_pub,
         follower,
         hospital_follower,
+        lidar_view,
     ])

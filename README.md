@@ -1,8 +1,10 @@
 # AID466 — Hastane Koridorunda İnsan Takip Simülasyonu
 
-ROS 2 Humble ve Gazebo Classic 11 üzerinde, yürüyen bir insanı farklı mesafelerden takip eden MARBLE HD2 robot simülasyonu. Bu depo, [Kaan0116/AID466-Project](https://github.com/Kaan0116/AID466-Project) projesinin hastane ortamı, dönüşlü rota ve Docker kurulumu eklenmiş fork'udur.
+ROS 2 Humble ve Gazebo Classic 11 üzerinde, yürüyen bir insanı farklı mesafelerden takip eden MARBLE HD2 robot simülasyonu. Bu depo [EfeDogan/AID466-Project](https://github.com/EfeDogan/AID466-Project) üzerine kuruludur. O depo da [Kaan0116/AID466-Project](https://github.com/Kaan0116/AID466-Project) projesinin hastane ortamı, dönüşlü rota ve Docker kurulumu eklenmiş fork'udur.
 
 Araştırma amacı: **takip mesafesinin insanın konfor ve algılanan güvenliği üzerindeki etkisini incelemek için tutarlı görüntüler üretmek.** Takip hedefleri **0,6 / 1,2 / 2,0 m** olarak seçilebilir.
+
+Projede ne yaptığımız, neyi karşılaştırdığımız ve neyi ölçeceğimiz: [Proje açıklaması (PDF)](Proje_Aciklamasi.pdf)
 
 ![L biçimindeki hastane ortamı](docs/images/hospital-overview.png)
 
@@ -22,7 +24,7 @@ Araştırma amacı: **takip mesafesinin insanın konfor ve algılanan güvenliğ
 Gereksinimler: **Linux, Docker Engine, Docker Compose v2 veya sonrası**. Grafik arayüz için çalışan X11/XWayland oturumu ve ana sistemde `xauth` gerekir. Kurulum Linux x86_64 üzerinde denenmiştir. ROS ve Gazebo konteyner içine kurulur.
 
 ```bash
-git clone https://github.com/EfeDogan/AID466-Project.git
+git clone https://github.com/berkaytaygurt/AID466-Project.git
 cd AID466-Project
 ./aid466 build
 ./aid466 sim world:=hospital_world.world target_gap:=1.2
@@ -78,7 +80,7 @@ Ayarlar [worlds/hospital_world.world](worlds/hospital_world.world) içindeki `ho
 <start_delay>3</start_delay>
 <camera_eye_offset>.12</camera_eye_offset>
 <camera_back_offset>.10</camera_back_offset>
-<camera_pitch>0.17453292519943295</camera_pitch>
+<camera_pitch>0.5235987755982988</camera_pitch>
 ```
 
 | Parametre | Anlamı |
@@ -87,7 +89,7 @@ Ayarlar [worlds/hospital_world.world](worlds/hospital_world.world) içindeki `ho
 | `start_delay` | Yürüyüş öncesi bekleme, simülasyon saniyesi. |
 | `camera_eye_offset` | `Head` iskelet referansından yukarı göz seviyesi ofseti, metre. |
 | `camera_back_offset` | Başın arkasına doğru kamera ofseti, metre. |
-| `camera_pitch` | Aşağı bakış açısı, radyan. `0` yatay, `0.1745` yaklaşık 10°. |
+| `camera_pitch` | Aşağı bakış açısı, radyan. `0` yatay, `0.5236` yaklaşık 30° (0,6 m'de robotun önü de görünür). |
 
 Kamera bu modelde yaklaşık **1,66 m** yüksektedir. `person_camera_rig` sensörünün `horizontal_fov` alanı **1.92 radyan**, yaklaşık **110°** görüş açısıdır. Kamera pozu her karede eklenti tarafından güncellendiğinden açı ayarı için eklentinin `camera_pitch` değerini kullanın.
 
@@ -105,17 +107,103 @@ World ayarları için sahneyi yeniden başlatmak yeterlidir. C++ eklentisi veya 
 
 ## Video ve diğer çıktılar
 
-Simülasyon açıkken ikinci terminalde:
+Simülasyonu kayıt için `lockstep:=true` ile açın (kamera kare atlamaz):
+
+```bash
+./aid466 sim world:=hospital_world.world target_gap:=1.2 lockstep:=true
+```
+
+Kişi ikinci koridora girmeden ikinci terminalde:
 
 ```bash
 ./aid466 video --gap 1.2
 ```
 
-Çıktı: **`results/videos/clip_gap_1.2m.mp4`**. Betik `/person/rear_cam/image_raw` akışını kaydeder. **Aynı isimli dosyanın üzerine yazar.** `--gap` yalnızca dosya adını ve görüntü etiketini belirler; robotun hedefini değiştirmez. Önce `./aid466 gap 1.2` ile hedefi ayarlayın.
+Çıktılar: **`results/videos/clip_gap_1.2m.mp4`** ve kare başına mesafeyi içeren `clip_gap_1.2m_frames.csv`. **Aynı isimli dosyaların üzerine yazılır.** Video 20 saniye, 25 FPS, sessiz ve yazısızdır. Kayıt bütün mesafelerde kişinin ikinci düz koridordaki aynı konumunda (`START_Y`) başlar. Kareler simülasyon zaman damgasına göre seçildiği için video gerçek hızda oynar. `--gap` hedefi değiştirmez; gerçek mesafeyle karşılaştırılır.
 
-Kayıt süresi [scripts/record_clip.py](scripts/record_clip.py) içindeki `DURATION = 30.0` değeridir. Mevcut betik kareleri sabit **30 FPS** ile kodlar; hastane kamerası **10 Hz** yayınlar. Bu nedenle video, toplanan duvar saati süresinden kısa ve hızlı oynayabilir. Kare zamanlaması henüz düzeltilmemiştir; araştırma verisi üretmeden önce bu farkı hesaba katın. Veri akışı kesildiğinde başarı raporunun dosya içeriğini doğrulaması da geliştirmeye açıktır.
+Yanlış mesafe, eksik kare, duran kişi, bitmemiş dönüş veya `/cmd_vel` konusuna birden fazla düğümün yayın yapması durumunda kayıt geçersiz sayılır: komut hata koduyla biter. O ana kadar video oluştuysa dosya adına `_HATALI` eklenir. Süre ve hız koridora sığmıyorsa (1,0 m/s × 20 s gibi) kayıt başlamaz.
 
 Fotoğraf serisi `capture_stills.py` ve araştırma değerlendirmesi `evaluate_system.py` orijinal projeden gelir. **Hastane actor/robot akışına uçtan uca uyarlanmış değillerdir.** Fotoğraf betiği kendi follower sürecini başlattığından açık kontrolcüyle doğrudan beraber kullanmayın.
+
+## Yaşayan hastane ve karşılaştırma videoları
+
+`tools/make_people_world.py`, ana sahneden iki "yaşayan hastane" sahnesi ve `models/hospital_life` modelini (renkleri değiştirilmiş insanlar ve tabelalar) üretir. Üretilen dosyaları elle değiştirmeyin; betiği düzenleyip çalıştırın ve `./aid466 build` ile yeniden derleyin.
+
+- `hospital_cameras.world`: Koridorda doktor, hasta, hemşire ve ziyaretçi yürür; hiç kimse kişi ile robotun arasına girmez.
+- `hospital_people.world`: Aynı hastane; ayrıca bir hemşire kişi ile robotun arasından geçer.
+
+Yayalar, kişi belirli noktalara gelince yürümeye başlar; her koşuda aynı hareketi yaparlar. Kişi, rota üzerinde sabit yerlerde omzunun üstünden arkaya bakar (`GLANCES_*`). `--camera rear` kişinin gözünden, `--camera third` dışarıdan çeker. Her kayıt için simülasyonu `lockstep:=true` ile yeniden başlatın.
+
+| Karşılaştırma | Simülasyon | Kayıt |
+|---|---|---|
+| Mesafe | `world:=hospital_cameras.world target_gap:=0.6`, `1.2` veya `2.0` | `--gap <aynı mesafe>` |
+| Yol verme | `world:=hospital_people.world target_gap:=1.2 yield_style:=smooth` veya `late` | `--gap 1.2 --segment scene` |
+| Takip yolu | `world:=hospital_cameras.world target_gap:=1.2 follow_mode:=path` veya `direct` | `--gap 1.2 --segment turn` |
+
+```bash
+./aid466 sim world:=hospital_people.world target_gap:=1.2 yield_style:=late lockstep:=true
+./aid466 video --gap 1.2 --segment scene --camera third
+```
+
+**Takip yolu:** `path` (varsayılan) kişinin geçtiği yolu izler, `direct` kişinin o anki konumuna yönelir. Mesafe ve hız kuralları aynıdır. Test: `./aid466 verify-hospital --gap 1.2 --mode direct`
+
+**Yol verme:** `smooth` yayanın yoluna 0,5 m kala durur ve en fazla 0,6 m/s² ile hızlanır. `late` geç ve sert durur (0,2 m, 2,5 m/s²), aniden hızlanır. `yield_enabled:=false` yol vermeyi kapatır. Yaya konumları simülasyondan hatasız alınır (`/pedestrians/odom`); yol verme kamera veya LiDAR kullanmaz. Yol verirken mesafe bilerek arttığı için `--segment scene` kaydında mesafe RMSE sınırı uygulanmaz. Yaya yoksa davranış değişmez.
+
+## Hikâye videoları (45 s)
+
+`hospital_story.world` dört olayı tek rotada birleştirir:
+
+1. Biri kişinin önünden geçer; kişi yaklaşık 2,2 s durup yol verir, robot da arkasında durur.
+2. Karşıdan bir doktor gelir; kişi 1 m sağa geçer, robot onun izini takip eder.
+3. Köşe dönülür.
+4. Hemşire kişi ile robotun arasından geçer; robot yol verip hedef mesafeye döner.
+
+Dört video çekilir ve her karşılaştırmada tek şey değişir: 0,6 / 1,2 / 2,0 m (`yield_style:=smooth`) ve 1,2 m (`yield_style:=late`). 1,2 m `smooth` videosu iki karşılaştırmada da kullanılır.
+
+```bash
+./aid466 sim world:=hospital_story.world target_gap:=1.2 yield_style:=smooth v_max:=2.0 lockstep:=true
+./aid466 video --gap 1.2 --segment story                  # kişinin gözünden
+./aid466 video --gap 1.2 --segment story --camera third   # dışarıdan
+```
+
+Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Robot kişiye yetişirken de `smooth` için en fazla yaklaşık 0,6 m/s² ile yavaşlamayı hedefler. Her kayıt için simülasyonu yeniden başlatın. Dördüncü olayda mesafe bilerek arttığından bu kayıtta mesafe RMSE sınırı uygulanmaz; hedefin ±10 cm içinde geçen süre yazdırılır. Rota, duraklama, arkaya bakış ve insanlar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*` ve `PAUSE_*` değerlerinden gelir. Duraklama yalnız bu sahnede vardır.
+
+## LiDAR, fren ve harita
+
+`hospital_lidar.world`, hikâye sahnesinin LiDAR'lı kopyasıdır. Robotun önünde 2B LiDAR vardır (`/scan`, 10 Hz, 720 ışın, 360°, 12 m, 1 cm gürültü). Anket videoları LiDAR'sız `hospital_story.world` ile çekilir.
+
+```bash
+./aid466 sim world:=hospital_lidar.world target_gap:=1.2 v_max:=2.0 lidar_brake:=true lidar_view:=true
+```
+
+- **İnsanlar:** Gazebo'da yürüyen insanların çarpışma gövdesi yoktur, bu yüzden LiDAR onları göremez. Bu sahnede her insanı görünmez bir silindir (yarıçap 0,225 m) izler. Silindir robotu itmez. LiDAR kolları ve bacakları değil, bu silindiri görür. Robotun direği de LiDAR'ın görüşünü kapatmaz.
+- **Fren (`lidar_brake`, varsayılan `false`):** Yalnız `/scan` kullanır. Robotun önündeki 0,8 m genişliğindeki şeritte engel varsa robot 0,25 m kala durmayı hedefler. 0,5 s tarama gelmezse ileri gitmez. Engelin etrafından dolaşmaz ve costmap kullanmaz. Geri giderken çalışmaz.
+- **Görüntü (`lidar_view`, varsayılan `false`):** Solda o anki tarama, sağda boş/dolu alan haritası görünür. Harita `/map` (`nav_msgs/OccupancyGrid`, 5 cm) olarak da yayınlanır. Haritada insanların konumu kullanılmaz, ama robotun kendi konumu simülasyondan alınır; bu yüzden SLAM değildir. Robot haritayı yol bulmak için kullanmaz. `ros2 run following_study lidar_view.py --save KLASÖR`, kapanırken haritayı `harita.pgm` ve `harita.yaml` olarak kaydeder.
+- Kişi takibi ve yol verme hâlâ simülasyondaki konumlarla çalışır.
+
+**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,8 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 1,7 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. LiDAR sahnesi Docker'da denenmedi.
+
+### Radarlı videolar
+
+`videolar/radarli/` klasöründe dört ana videonun (kişinin gözünden) radarlı kopyası vardır. Videolar 1600×720, 25 fps ve 45 saniyedir. Soldaki 320 piksellik şeritte LiDAR (üstte) ve harita (altta) vardır, şeridin altı siyahtır. Sağda ana video kırpılmadan, 1280×720 boyutunda görünür. Radar, LiDAR'lı sahnede fren kapalıyken ayrıca kaydedilmiştir; `kisinin_gozunden` ve `disaridan` klasörlerindeki ana videolar değişmemiştir. **Radarlı videoları katılımcılara göstermeyin:** mesafe ekranda yazar.
+
+Önce radar ve harita ayrı bir videoya kaydedilir. Simülasyonu yeniden başlatın ve hemen ardından diğer iki komutu ayrı terminallerde çalıştırın:
+
+```bash
+./aid466 headless world:=hospital_lidar.world target_gap:=1.2 v_max:=2.0 lockstep:=true
+./aid466 exec ros2 run following_study lidar_view.py
+./aid466 exec ros2 run following_study record_lidar.py
+```
+
+Kayıtta fren kapalı olmalıdır, çünkü ana videolarda fren yoktur. Geç ve ani video için `yield_style:=late` ekleyin.
+
+Sonra radar küçültülüp ana videonun soluna konur. Ana video yaklaşık bir kare geç başladığı için radarın ilk karesi atlanır:
+
+```bash
+ffmpeg -i ana_video.mp4 -i radar_harita.mp4 -filter_complex \
+  "[0:v]pad=1600:720:320:0:black[a];[1:v]trim=start_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=1,crop=360:720:0:0,scale=320:640[r];[a][r]overlay=0:0" \
+  -frames:v 1125 -c:v libx264 -pix_fmt yuv420p -crf 18 radarli.mp4
+```
 
 ## Diğer world dosyaları
 
@@ -143,6 +231,9 @@ Hastane eklentisini içeren world otomatik olarak yeni 2B kontrolcüyü seçer. 
 ├── models/hospital_*/                   # Yerel Fuel modelleri ve kaynak bilgileri
 ├── scripts/demo_panel.py                # Üç mesafeli arayüz
 ├── scripts/record_clip.py               # MP4 kayıt betiği
+├── scripts/lidar_view.py                # LiDAR görüntüsü ve boş/dolu alan haritası
+├── scripts/record_lidar.py              # Ayrı radar ve harita videosu
+├── src/lidar_body_plugin.cpp            # LiDAR'ın insanları görmesi için görünmez gövde
 ├── scripts/verify_hospital_tracking.py  # Bir tam rotanın bağımsız ölçümü
 ├── tools/                              # Sahne üretimi ve koridor doğrulaması
 ├── HOSPITAL_ASSETS.md                   # Model kaynakları/lisanslar/uyarlamalar
@@ -173,9 +264,12 @@ Katkı için yeni bir Git branch açın, değişikliği aşağıdaki testlerle d
 | `/cmd_vel` | Robotun hız komutu |
 | `/person/cmd_vel` | Actor hızını değiştirir; negatif hız 0'a, 1.2 m/s üstü 1.2'ye sınırlanır |
 | `/follower/gap`, `/follower/gap_error`, `/follower/steady` | Takip mesafesi, hata ve kararlılık |
-| `/person/rear_cam/image_raw` | Baş hizasındaki arka kamera, 1280×720, 10 Hz |
+| `/person/rear_cam/image_raw` | Baş hizasındaki arka kamera, 1280×720, 25 Hz |
 | `/overview_cam/image_raw` | Genel görünüş, 1 Hz |
 | `/hospital/corridor/image_raw` | Sabit koridor kamerası, 1 Hz |
+| `/scan` | Robotun LiDAR taraması, 10 Hz (`hospital_lidar.world`) |
+| `/map`, `/lidar/view` | Boş/dolu alan haritası, LiDAR ve harita görüntüsü (`lidar_view.py`) |
+| `/follower/lidar_distance`, `/follower/lidar_braking` | LiDAR'a göre öndeki boş mesafe, frenin çalışıp çalışmadığı |
 
 ```text
 gap = yatay merkezler arası uzaklık − 0.70 m robot ileri referansı − 0.225 m kişi referansı

@@ -1,0 +1,3235 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="hospital">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_update_rate>250</real_time_update_rate>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.68 0.76 0.81 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-8 -21 30 0 0.72 0.85</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+    <light name="hospital_daylight" type="directional">
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.8 0.82 0.85 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <model name="hospital_architecture">
+      <static>true</static>
+      <link name="structure">
+        <visual name="floor">
+          <pose>14 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 14 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.73 0.80 0.81 1</ambient>
+            <diffuse>0.73 0.80 0.81 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="floor_collision">
+          <pose>14 0 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 14 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="corridor_surface">
+          <pose>14 0 0.005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 4.4 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.89 0.90 1</ambient>
+            <diffuse>0.85 0.89 0.90 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_1">
+          <pose>1 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_2">
+          <pose>2 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_3">
+          <pose>3 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_4">
+          <pose>4 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_5">
+          <pose>5 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_6">
+          <pose>6 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_7">
+          <pose>7 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_8">
+          <pose>8 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_9">
+          <pose>9 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_10">
+          <pose>10 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_11">
+          <pose>11 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_12">
+          <pose>12 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_13">
+          <pose>13 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_14">
+          <pose>14 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_15">
+          <pose>15 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_16">
+          <pose>16 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_17">
+          <pose>17 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_18">
+          <pose>18 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_19">
+          <pose>19 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_20">
+          <pose>20 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_21">
+          <pose>21 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_22">
+          <pose>22 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_23">
+          <pose>23 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_24">
+          <pose>24 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_25">
+          <pose>25 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_26">
+          <pose>26 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_x_27">
+          <pose>27 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 14 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-6">
+          <pose>14 -6 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-5">
+          <pose>14 -5 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-4">
+          <pose>14 -4 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-3">
+          <pose>14 -3 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-2">
+          <pose>14 -2 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_-1">
+          <pose>14 -1 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_0">
+          <pose>14 0 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_1">
+          <pose>14 1 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_2">
+          <pose>14 2 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_3">
+          <pose>14 3 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_4">
+          <pose>14 4 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_5">
+          <pose>14 5 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="floor_joint_y_6">
+          <pose>14 6 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="east_wall">
+          <pose>28 0 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 14 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="east_wall_collision">
+          <pose>28 0 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 14 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_reception_wall">
+          <pose>0 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 4.8 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="west_reception_wall_collision">
+          <pose>0 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 4.8 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="cutaway_south_edge">
+          <pose>14 -7 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.16 0.46</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="cutaway_south_edge_collision">
+          <pose>14 -7 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28 0.16 0.46</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_protection_band">
+          <pose>27.9 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 14 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="north_front_0">
+          <pose>8.5 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.3999999999999995 0.14 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="north_front_0_collision">
+          <pose>8.5 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.3999999999999995 0.14 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="north_front_band_0">
+          <pose>8.5 2.1 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.3999999999999995 0.05 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="north_front_1">
+          <pose>14.25 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.899999999999999 0.14 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="north_front_1_collision">
+          <pose>14.25 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.899999999999999 0.14 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="north_front_band_1">
+          <pose>14.25 2.1 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.899999999999999 0.05 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="north_partition_0">
+          <pose>7.3 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="north_partition_0_collision">
+          <pose>7.3 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="north_partition_1">
+          <pose>15 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="north_partition_1_collision">
+          <pose>15 4.6 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_lintel_0">
+          <pose>10.5 2.2 2.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.6 0.2 0.44</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_lintel_0_collision">
+          <pose>10.5 2.2 2.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.6 0.2 0.44</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_frame_0_0">
+          <pose>9.66 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_frame_0_0_collision">
+          <pose>9.66 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_frame_0_1">
+          <pose>11.34 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_frame_0_1_collision">
+          <pose>11.34 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_lintel_1">
+          <pose>18 2.2 2.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.6 0.2 0.44</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_lintel_1_collision">
+          <pose>18 2.2 2.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.6 0.2 0.44</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_frame_1_0">
+          <pose>17.16 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_frame_1_0_collision">
+          <pose>17.16 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door_frame_1_1">
+          <pose>18.84 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="door_frame_1_1_collision">
+          <pose>18.84 2.15 1.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.2 2.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south_divider_0">
+          <pose>7.3 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="south_divider_0_collision">
+          <pose>7.3 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south_divider_1">
+          <pose>15 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="south_divider_1_collision">
+          <pose>15 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south_divider_2">
+          <pose>22 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <collision name="south_divider_2_collision">
+          <pose>22 -4.6 0.62 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 4.8 1.24</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south_room_surface_0">
+          <pose>10.5 -4.65 0.02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.7 4.2 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.83 0.81 1</ambient>
+            <diffuse>0.72 0.83 0.81 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="south_room_surface_1">
+          <pose>18.5 -4.65 0.02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.7 4.2 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.83 0.81 1</ambient>
+            <diffuse>0.72 0.83 0.81 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="south_room_surface_2">
+          <pose>25 -4.65 0.02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.7 4.2 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.83 0.81 1</ambient>
+            <diffuse>0.72 0.83 0.81 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="waiting_surface">
+          <pose>3.5 -4.5 0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.7 4.5 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.73 0.81 0.87 1</ambient>
+            <diffuse>0.73 0.81 0.87 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="reception_surface">
+          <pose>3.5 4.6 0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.7 4.5 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.83 0.81 1</ambient>
+            <diffuse>0.72 0.83 0.81 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="cross_vertical">
+          <pose>3.8 6.89 2.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 0.04 0.85</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="cross_horizontal">
+          <pose>3.8 6.87 2.12 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.85 0.04 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+        <visual name="extension_north_main_wall">
+          <pose>10.9 7 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>21.8 0.16 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_north_main_wall_collision">
+          <pose>10.9 7 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>21.8 0.16 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_north_main_band">
+          <pose>10.9 6.9 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>21.8 0.04 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_north_front">
+          <pose>20.25 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 0.14 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_north_front_collision">
+          <pose>20.25 2.2 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 0.14 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_north_front_band">
+          <pose>20.25 2.1 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.9 0.05 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_floor">
+          <pose>27.4 15 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 16 0.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.73 0.80 0.81 1</ambient>
+            <diffuse>0.73 0.80 0.81 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_floor_collision">
+          <pose>27.4 15 -0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 16 0.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_corridor_surface">
+          <pose>24 15 0.005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.4 16 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.89 0.90 1</ambient>
+            <diffuse>0.85 0.89 0.90 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_left_wall">
+          <pose>21.8 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 16 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_left_wall_collision">
+          <pose>21.8 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 16 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_left_band">
+          <pose>21.9 15 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 16 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_end_wall">
+          <pose>27.4 23 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.16 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_end_wall_collision">
+          <pose>27.4 23 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.16 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_room_back_wall">
+          <pose>33 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 16 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_room_back_wall_collision">
+          <pose>33 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.16 16 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_room_partition">
+          <pose>29.6 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.14 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_room_partition_collision">
+          <pose>29.6 15 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.8 0.14 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_right_wall_0">
+          <pose>26.2 6.0 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 6 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_right_wall_0_collision">
+          <pose>26.2 6.0 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 6 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_right_band_0">
+          <pose>26.1 6.0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 6 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_right_wall_1">
+          <pose>26.2 14.25 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 7.5 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_right_wall_1_collision">
+          <pose>26.2 14.25 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 7.5 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_right_band_1">
+          <pose>26.1 14.25 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 7.5 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_right_wall_2">
+          <pose>26.2 21.25 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 3.5 2.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.91 0.94 0.95 1</ambient>
+            <diffuse>0.91 0.94 0.95 1</diffuse>
+          </material>
+        </visual>
+        <collision name="extension_right_wall_2_collision">
+          <pose>26.2 21.25 1.45 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 3.5 2.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="extension_right_band_2">
+          <pose>26.1 21.25 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 3.5 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.40 0.48 1</ambient>
+            <diffuse>0.05 0.40 0.48 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_main_lane_-2.05">
+          <pose>10.5 -2.05 0.014 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>21 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_main_lane_2.05">
+          <pose>10.5 2.05 0.014 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>21 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_turn_lane_21.95">
+          <pose>21.95 13 0.014 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 20 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_turn_lane_26.05">
+          <pose>26.05 13 0.014 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1 20 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_0">
+          <pose>21.023314167096768 2.0502861222386057 0.014 0 0 0.024543692606170175</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_1">
+          <pose>21.069886335419685 2.0525740661552443 0.014 0 0 0.07363107781851075</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_2">
+          <pose>21.116290141439254 2.0571444421312255 0.014 0 0 0.12271846303085132</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_3">
+          <pose>21.162413794322287 2.063986239730506 0.014 0 0 0.1718058482431919</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_4">
+          <pose>21.208146178149025 2.073082976463398 0.014 0 0 0.22089323345553225</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_5">
+          <pose>21.253377119601154 2.084412737494332 0.014 0 0 0.2699806186678728</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_6">
+          <pose>21.297997653378946 2.097948228436615 0.014 0 0 0.3190680038802134</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_7">
+          <pose>21.341900284708238 2.113656841106998 0.014 0 0 0.36815538909255396</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_8">
+          <pose>21.38497924830474 2.131500732081646 0.014 0 0 0.4172427743048943</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_9">
+          <pose>21.427130763171878 2.1514369138642606 0.014 0 0 0.4663301595172349</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_10">
+          <pose>21.468253282618296 2.1734173584467245 0.014 0 0 0.5154175447295755</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_11">
+          <pose>21.50824773889274 2.197389113012778 0.014 0 0 0.5645049299419158</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_12">
+          <pose>21.547017781846954 2.2232944275059956 0.014 0 0 0.6135923151542565</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_13">
+          <pose>21.584470011051597 2.251070893754724 0.014 0 0 0.662679700366597</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_14">
+          <pose>21.620514200806088 2.28065159581884 0.014 0 0 0.7117670855789375</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_15">
+          <pose>21.655063517500214 2.3119652711961063 0.014 0 0 0.760854470791278</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_16">
+          <pose>21.688034728803892 2.3449364824997865 0.014 0 0 0.8099418560036186</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_17">
+          <pose>21.71934840418116 2.3794857991939122 0.014 0 0 0.859029241215959</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_18">
+          <pose>21.748929106245274 2.4155299889484043 0.014 0 0 0.9081166264282996</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_19">
+          <pose>21.776705572494006 2.452982218153047 0.014 0 0 0.9572040116406401</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_20">
+          <pose>21.80261088698722 2.4917522611072576 0.014 0 0 1.0062913968529805</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_21">
+          <pose>21.826582641553276 2.531746717381705 0.014 0 0 1.055378782065321</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_22">
+          <pose>21.84856308613574 2.5728692368281236 0.014 0 0 1.1044661672776617</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_23">
+          <pose>21.868499267918352 2.6150207516952597 0.014 0 0 1.1535535524900022</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_24">
+          <pose>21.886343158893002 2.6580997152917614 0.014 0 0 1.2026409377023426</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_25">
+          <pose>21.902051771563386 2.702002346621053 0.014 0 0 1.2517283229146832</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_26">
+          <pose>21.915587262505667 2.7466228803988466 0.014 0 0 1.3008157081270237</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_27">
+          <pose>21.926917023536603 2.7918538218509736 0.014 0 0 1.3499030933393643</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_28">
+          <pose>21.936013760269493 2.837586205677714 0.014 0 0 1.3989904785517047</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_29">
+          <pose>21.942855557868775 2.883709858560745 0.014 0 0 1.4480778637640452</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_30">
+          <pose>21.947425933844755 2.930113664580316 0.014 0 0 1.4971652489763858</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_0.95_31">
+          <pose>21.949713877761393 2.9766858329032333 0.014 0 0 1.5462526341887264</pose>
+          <geometry>
+            <box>
+              <size>0.050633015951723495 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_0">
+          <pose>21.123933204040707 -2.0484790344158315 0.014 0 0 0.024543692606170175</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_1">
+          <pose>21.37150104617832 -2.0363168062273855 0.014 0 0 0.07363107781851075</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_2">
+          <pose>21.61817390975604 -2.0120216497234855 0.014 0 0 0.12271846303085132</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_3">
+          <pose>21.863357538239523 -1.975652094064153 0.014 0 0 0.1718058482431919</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_4">
+          <pose>22.10646126279219 -1.9272957566945692 0.014 0 0 0.22089323345553225</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_5">
+          <pose>22.346899425248235 -1.8670691322669715 0.014 0 0 0.2699806186678728</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_6">
+          <pose>22.584092789014402 -1.7951173119948347 0.014 0 0 0.3190680038802134</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_7">
+          <pose>22.81746993450169 -1.711613634115431 0.014 0 0 0.36815538909255396</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_8">
+          <pose>23.046468635725198 -1.6167592663028296 0.014 0 0 0.4172427743048943</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_9">
+          <pose>23.270537214755763 -1.5107827210373523 0.014 0 0 0.4663301595172349</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_10">
+          <pose>23.48913587076041 -1.3939393050989919 0.014 0 0 0.5154175447295755</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_11">
+          <pose>23.70173798042984 -1.2665105045110208 0.014 0 0 0.5645049299419158</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_12">
+          <pose>23.90783136666012 -1.1288033064154979 0.014 0 0 0.6135923151542565</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_13">
+          <pose>24.106919532432165 -0.9811494595143615 0.014 0 0 0.662679700366597</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_14">
+          <pose>24.298522856916573 -0.8239046748577463 0.014 0 0 0.7117670855789375</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_15">
+          <pose>24.48217975092219 -0.6574477689049076 0.014 0 0 0.760854470791278</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_16">
+          <pose>24.65744776890491 -0.48217975092218746 0.014 0 0 0.8099418560036186</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_17">
+          <pose>24.823904674857747 -0.29852285691657254 0.014 0 0 0.859029241215959</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_18">
+          <pose>24.981149459514363 -0.10691953243216545 0.014 0 0 0.9081166264282996</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_19">
+          <pose>25.1288033064155 0.09216863333988101 0.014 0 0 0.9572040116406401</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_20">
+          <pose>25.266510504511018 0.2982620195701591 0.014 0 0 1.0062913968529805</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_21">
+          <pose>25.393939305098993 0.5108641292395908 0.014 0 0 1.055378782065321</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_22">
+          <pose>25.51078272103735 0.729462785244237 0.014 0 0 1.1044661672776617</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_23">
+          <pose>25.61675926630283 0.9535313642748013 0.014 0 0 1.1535535524900022</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_24">
+          <pose>25.71161363411543 1.1825300654983095 0.014 0 0 1.2026409377023426</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_25">
+          <pose>25.795117311994836 1.415907210985598 0.014 0 0 1.2517283229146832</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_26">
+          <pose>25.86706913226697 1.6531005747517633 0.014 0 0 1.3008157081270237</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_27">
+          <pose>25.92729575669457 1.893538737207808 0.014 0 0 1.3499030933393643</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_28">
+          <pose>25.975652094064152 2.1366424617604785 0.014 0 0 1.3989904785517047</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_29">
+          <pose>26.012021649723486 2.3818260902439583 0.014 0 0 1.4480778637640452</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_30">
+          <pose>26.036316806227386 2.62849895382168 0.014 0 0 1.4971652489763858</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_arc_5.05_31">
+          <pose>26.04847903441583 2.8760667959592934 0.014 0 0 1.5462526341887264</pose>
+          <geometry>
+            <box>
+              <size>0.2518912953223196 0.1 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.42 0.65 1</ambient>
+            <diffuse>0.10 0.42 0.65 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_8">
+          <pose>27.4 8 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_9">
+          <pose>27.4 9 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_10">
+          <pose>27.4 10 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_11">
+          <pose>27.4 11 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_12">
+          <pose>27.4 12 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_13">
+          <pose>27.4 13 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_14">
+          <pose>27.4 14 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_15">
+          <pose>27.4 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_16">
+          <pose>27.4 16 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_17">
+          <pose>27.4 17 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_18">
+          <pose>27.4 18 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_19">
+          <pose>27.4 19 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_20">
+          <pose>27.4 20 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_21">
+          <pose>27.4 21 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_y_22">
+          <pose>27.4 22 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>11.2 0.008 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_22">
+          <pose>22 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_23">
+          <pose>23 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_24">
+          <pose>24 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_25">
+          <pose>25 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_26">
+          <pose>26 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_27">
+          <pose>27 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_28">
+          <pose>28 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_29">
+          <pose>29 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_30">
+          <pose>30 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_31">
+          <pose>31 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+        <visual name="extension_joint_x_32">
+          <pose>32 15 0.013 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 16 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.70 0.72 1</ambient>
+            <diffuse>0.63 0.70 0.72 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://hospital_nurse_desk</uri>
+      <name>reception_desk</name>
+      <pose>3.7 4.2 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_nurse</uri>
+      <name>reception_nurse</name>
+      <pose>3.6 5.6 0.04 0 0 -1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_chair</uri>
+      <name>waiting_chair_0</name>
+      <pose>1.5 -5.5 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_chair</uri>
+      <name>waiting_chair_1</name>
+      <pose>2.5 -5.5 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_chair</uri>
+      <name>waiting_chair_2</name>
+      <pose>3.5 -5.5 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_chair</uri>
+      <name>waiting_chair_3</name>
+      <pose>4.5 -5.5 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_chair</uri>
+      <name>waiting_chair_4</name>
+      <pose>5.5 -5.5 0.04 0 0 3.141592653589793</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_cabinet</uri>
+      <name>reception_supply_cabinet</name>
+      <pose>1.1 6.55 0.03 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bed</uri>
+      <name>ward_bed_1</name>
+      <pose>11.3 5.2 0.04 0 0 1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bedside_table</uri>
+      <name>bedside_table_1</name>
+      <pose>12.600000000000001 5.5 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_iv_stand</uri>
+      <name>iv_stand_1</name>
+      <pose>10.200000000000001 5.6000000000000005 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bed</uri>
+      <name>ward_bed_2</name>
+      <pose>18.5 5.2 0.04 0 0 1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bedside_table</uri>
+      <name>bedside_table_2</name>
+      <pose>19.8 5.5 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_iv_stand</uri>
+      <name>iv_stand_2</name>
+      <pose>17.4 5.6000000000000005 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bed</uri>
+      <name>ward_bed_3</name>
+      <pose>29.3 12.2 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bedside_table</uri>
+      <name>bedside_table_3</name>
+      <pose>30 13.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_iv_stand</uri>
+      <name>iv_stand_3</name>
+      <pose>28 12.9 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bed</uri>
+      <name>ward_bed_4</name>
+      <pose>11 -5.0 0.04 0 0 -1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bedside_table</uri>
+      <name>bedside_table_4</name>
+      <pose>12.3 -4.7 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_iv_stand</uri>
+      <name>iv_stand_4</name>
+      <pose>9.9 -4.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bed</uri>
+      <name>ward_bed_5</name>
+      <pose>18.5 -5.0 0.04 0 0 -1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_bedside_table</uri>
+      <name>bedside_table_5</name>
+      <pose>19.8 -4.7 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_iv_stand</uri>
+      <name>iv_stand_5</name>
+      <pose>17.4 -4.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_xray</uri>
+      <name>imaging_xray</name>
+      <pose>25 -4.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_instrument_cart</uri>
+      <name>imaging_cart</name>
+      <pose>26.4 -5.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_instrument_cart</uri>
+      <name>ward_cart</name>
+      <pose>14.3 5.9 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_cabinet</uri>
+      <name>ward_supply_cabinet</name>
+      <pose>21.3 6.6 0.04 0 0 0</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_cabinet</uri>
+      <name>imaging_supply_cabinet</name>
+      <pose>27.3 -6.1 0.04 0 0 -1.5707963267948966</pose>
+      <static>true</static>
+    </include>
+    <include>
+      <uri>model://hospital_marble_hd2</uri>
+      <name>study_robot</name>
+      <pose>5.0 0 0.02 0 0 0</pose>
+      <static>false</static>
+    </include>
+    <actor name="person">
+      <pose>8 0 1.075 1.5707963267948966 0 1.5707963267948966</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/person.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="hospital_actor" filename="libhospital_actor_plugin.so">
+        <ros>
+          <namespace>/person</namespace>
+        </ros>
+        <speed>.6</speed>
+        <start_delay>3</start_delay>
+        <hip_height>1.075</hip_height>
+        <route>
+          <point>8 0 0</point>
+          <point>21 0 0</point>
+          <point>21.09815725 0.00160624 0.03272492</point>
+          <point>21.19620939 0.00642323 0.06544985</point>
+          <point>21.29405142 0.01444582 0.09817477</point>
+          <point>21.39157858 0.02566542 0.13089969</point>
+          <point>21.48868642 0.04007000 0.16362462</point>
+          <point>21.58527097 0.05764416 0.19634954</point>
+          <point>21.68122879 0.07836906 0.22907446</point>
+          <point>21.77645714 0.10222252 0.26179939</point>
+          <point>21.87085403 0.12917899 0.29452431</point>
+          <point>21.96431840 0.15920961 0.32724923</point>
+          <point>22.05675014 0.19228222 0.35997416</point>
+          <point>22.14805030 0.22836140 0.39269908</point>
+          <point>22.23812109 0.26740853 0.42542401</point>
+          <point>22.32686607 0.30938178 0.45814893</point>
+          <point>22.41419021 0.35423621 0.49087385</point>
+          <point>22.50000000 0.40192379 0.52359878</point>
+          <point>22.58420355 0.45239346 0.55632370</point>
+          <point>22.66671070 0.50559116 0.58904862</point>
+          <point>22.74743309 0.56145995 0.62177355</point>
+          <point>22.82628429 0.61993998 0.65449847</point>
+          <point>22.90317985 0.68096864 0.68722339</point>
+          <point>22.97803745 0.74448058 0.71994832</point>
+          <point>23.05077691 0.81040778 0.75267324</point>
+          <point>23.12132034 0.87867966 0.78539816</point>
+          <point>23.18959222 0.94922309 0.81812309</point>
+          <point>23.25551942 1.02196255 0.85084801</point>
+          <point>23.31903136 1.09682015 0.88357293</point>
+          <point>23.38006002 1.17371571 0.91629786</point>
+          <point>23.43854005 1.25256691 0.94902278</point>
+          <point>23.49440884 1.33328930 0.98174770</point>
+          <point>23.54760654 1.41579645 1.01447263</point>
+          <point>23.59807621 1.50000000 1.04719755</point>
+          <point>23.64576379 1.58580979 1.07992247</point>
+          <point>23.69061822 1.67313393 1.11264740</point>
+          <point>23.73259147 1.76187891 1.14537232</point>
+          <point>23.77163860 1.85194970 1.17809725</point>
+          <point>23.80771778 1.94324986 1.21082217</point>
+          <point>23.84079039 2.03568160 1.24354709</point>
+          <point>23.87082101 2.12914597 1.27627202</point>
+          <point>23.89777748 2.22354286 1.30899694</point>
+          <point>23.92163094 2.31877121 1.34172186</point>
+          <point>23.94235584 2.41472903 1.37444679</point>
+          <point>23.95993000 2.51131358 1.40717171</point>
+          <point>23.97433458 2.60842142 1.43989663</point>
+          <point>23.98555418 2.70594858 1.47262156</point>
+          <point>23.99357677 2.80379061 1.50534648</point>
+          <point>23.99839376 2.90184275 1.53807140</point>
+          <point>24.00000000 3.00000000 1.57079633</point>
+          <point>24 20 1.5707963267948966</point>
+        </route>
+        <glances>
+          <glance>8.0 12.9</glance>
+          <glance>16.2 18.0</glance>
+          <glance>22.8 25.8</glance>
+          <glance>28.2 31.2</glance>
+        </glances>
+        <camera_eye_offset>.12</camera_eye_offset>
+        <camera_back_offset>.10</camera_back_offset>
+        <camera_pitch>0.5235987755982988</camera_pitch>
+      </plugin>
+    </actor>
+    <model name="reception_sign">
+      <static>true</static>
+      <pose>3.8 6.87 1.2 1.5707963267948966 0 0</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>3.4 0.78</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_signage/materials/scripts</uri>
+              <uri>model://hospital_signage/materials/textures</uri>
+              <name>Hospital/reception</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward101_sign">
+      <static>true</static>
+      <pose>10.5 2.075 2.66 1.5707963267948966 0 0</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.5 0.36</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_signage/materials/scripts</uri>
+              <uri>model://hospital_signage/materials/textures</uri>
+              <name>Hospital/ward101</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward102_sign">
+      <static>true</static>
+      <pose>18 2.075 2.66 1.5707963267948966 0 0</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.5 0.36</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_signage/materials/scripts</uri>
+              <uri>model://hospital_signage/materials/textures</uri>
+              <name>Hospital/ward102</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="hospital_overview_camera">
+      <static>true</static>
+      <pose>-8 -21 30 0 0.72 0.85</pose>
+      <link name="camera_link">
+        <sensor name="hospital_overview_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>1</update_rate>
+          <camera>
+            <horizontal_fov>1.35</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <plugin name="hospital_overview_camera_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/hospital</namespace>
+              <remapping>/hospital/overview/image_raw:=/overview_cam/image_raw</remapping>
+            </ros>
+            <camera_name>overview</camera_name>
+            <frame_name>hospital_overview_camera_frame</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+    <model name="hospital_corridor_camera">
+      <static>true</static>
+      <pose>1 -1.3 1.8 0 0.04 0.03</pose>
+      <link name="camera_link">
+        <sensor name="hospital_corridor_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>1</update_rate>
+          <camera>
+            <horizontal_fov>1.35</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <plugin name="hospital_corridor_camera_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/hospital</namespace>
+            </ros>
+            <camera_name>corridor</camera_name>
+            <frame_name>hospital_corridor_camera_frame</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+    <include>
+      <name>corridor_chair_0</name>
+      <uri>model://hospital_chair</uri>
+      <pose>25.78 12.2 0.04 0 0 -1.5707963267948966</pose>
+    </include>
+    <include>
+      <name>corridor_chair_1</name>
+      <uri>model://hospital_chair</uri>
+      <pose>25.78 12.95 0.04 0 0 -1.5707963267948966</pose>
+    </include>
+    <include>
+      <name>corridor_chair_2</name>
+      <uri>model://hospital_chair</uri>
+      <pose>25.78 13.7 0.04 0 0 -1.5707963267948966</pose>
+    </include>
+    <include>
+      <name>corridor_nurse</name>
+      <uri>model://hospital_nurse</uri>
+      <pose>25.78 14.7 0.04 0 0 3.141592653589793</pose>
+    </include>
+    <include>
+      <name>corridor_iv</name>
+      <uri>model://hospital_iv_stand</uri>
+      <pose>25.85 6.9 0.04 0 0 0.0</pose>
+    </include>
+    <include>
+      <name>corridor_cart</name>
+      <uri>model://hospital_instrument_cart</uri>
+      <pose>25.78 16.2 0.04 0 0 0.0</pose>
+    </include>
+    <include>
+      <name>corridor_bed</name>
+      <uri>model://hospital_bed</uri>
+      <pose>22.5 11.8 0.04 0 0 1.5707963267948966</pose>
+    </include>
+    <include>
+      <name>corridor_bed_2</name>
+      <uri>model://hospital_bed</uri>
+      <pose>22.5 5.6 0.04 0 0 1.5707963267948966</pose>
+    </include>
+    <model name="ward103_wall_sign">
+      <static>true</static>
+      <pose>26.11 7.9 1.95 1.5707963267948966 0 -1.5707963267948966</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/ward_103</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="laboratory_wall_sign">
+      <static>true</static>
+      <pose>26.11 12.9 1.95 1.5707963267948966 0 -1.5707963267948966</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/laboratory</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="icu_wall_sign">
+      <static>true</static>
+      <pose>21.9 14.5 1.95 1.5707963267948966 0 1.5707963267948966</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/intensive_care</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="radiology_wall_sign">
+      <static>true</static>
+      <pose>21.9 9.2 1.95 1.5707963267948966 0 1.5707963267948966</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/radiology</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward104_north_sign">
+      <static>true</static>
+      <pose>25.45 11.6 2.35 1.5707963267948966 0 3.141592653589793</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/ward_104</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward104_south_sign">
+      <static>true</static>
+      <pose>25.45 11.59 2.35 1.5707963267948966 0 0.0</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/ward_104</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="emergency_north_sign">
+      <static>true</static>
+      <pose>25.45 5.6 2.35 1.5707963267948966 0 3.141592653589793</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/emergency</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="emergency_south_sign">
+      <static>true</static>
+      <pose>25.45 5.59 2.35 1.5707963267948966 0 0.0</pose>
+      <link name="panel">
+        <visual name="face">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1.3 0.3</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://hospital_life/materials/scripts</uri>
+              <uri>model://hospital_life/materials/textures</uri>
+              <name>HospitalLife/emergency</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <actor name="oncoming_doctor">
+      <pose>20.5 -1.45 1.075 1.5707963267948966 0 0</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/doctor.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="oncoming_doctor_plugin" filename="libpedestrian_plugin.so">
+        <speed>0.7</speed>
+        <trigger>14.0 0</trigger>
+        <route>
+          <point>20.5 -1.45</point>
+          <point>5.0 -1.45</point>
+        </route>
+      </plugin>
+    </actor>
+    <actor name="visitor_behind">
+      <pose>27.0 1.5 1.075 1.5707963267948966 0 0</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/visitor.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="visitor_behind_plugin" filename="libpedestrian_plugin.so">
+        <speed>0.8</speed>
+        <trigger>24 7.5</trigger>
+        <route>
+          <point>27.0 1.5</point>
+          <point>20.0 1.3</point>
+        </route>
+      </plugin>
+    </actor>
+    <actor name="oncoming_patient">
+      <pose>25.1 19.5 1.075 1.5707963267948966 0 0</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/patient.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="oncoming_patient_plugin" filename="libpedestrian_plugin.so">
+        <speed>0.7</speed>
+        <trigger>24 5.5</trigger>
+        <route>
+          <point>25.1 19.5</point>
+          <point>25.1 4.0</point>
+        </route>
+      </plugin>
+    </actor>
+    <actor name="nurse_from_ward">
+      <pose>27.5 9.75 1.075 1.5707963267948966 0 0</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/nurse_green.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="nurse_from_ward_plugin" filename="libpedestrian_plugin.so">
+        <speed>0.8</speed>
+        <trigger>24 13.0</trigger>
+        <route>
+          <point>27.5 9.75</point>
+          <point>25.1 9.75</point>
+          <point>25.1 3.5</point>
+        </route>
+      </plugin>
+    </actor>
+    <actor name="crossing_person">
+      <pose>18.0 -3.0 1.075 1.5707963267948966 0 0</pose>
+      <skin>
+        <filename>model://hospital_life/meshes/nurse.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
+        <scale>1.000000</scale>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>false</loop>
+        <auto_start>true</auto_start>
+      </script>
+      <plugin name="crossing_person_plugin" filename="libpedestrian_plugin.so">
+        <speed>0.8</speed>
+        <trigger>17.4 0</trigger>
+        <route>
+          <point>18.0 -3.0</point>
+          <point>18.0 3.2</point>
+        </route>
+      </plugin>
+    </actor>
+    <model name="third_person_rig">
+      <static>true</static>
+      <pose>10.5 1.6 2.1 0 0.3 3.141592653589793</pose>
+      <link name="camera_link">
+        <sensor name="third_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>25</update_rate>
+          <camera>
+            <horizontal_fov>1.5</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>.05</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <plugin name="third_person_rig_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/third_person</namespace>
+            </ros>
+            <camera_name>cam</camera_name>
+            <frame_name>third_person_rig_frame</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+    <model name="person_camera_rig">
+      <static>true</static>
+      <pose>7.9 0 1.67 0 0.5235987755982988 3.141592653589793</pose>
+      <link name="camera_link">
+        <sensor name="camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>25</update_rate>
+          <camera>
+            <horizontal_fov>1.92</horizontal_fov>
+            <image>
+              <width>1280</width>
+              <height>720</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>.03</near>
+              <far>100</far>
+            </clip>
+          </camera>
+          <plugin name="person_camera_rig_ros" filename="libgazebo_ros_camera.so">
+            <ros>
+              <namespace>/person</namespace>
+            </ros>
+            <camera_name>rear_cam</camera_name>
+            <frame_name>person_camera_rig_frame</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

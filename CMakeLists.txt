@@ -15,7 +15,16 @@ target_compile_features(hospital_actor_plugin PUBLIC cxx_std_17)
 target_include_directories(hospital_actor_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
 target_link_libraries(hospital_actor_plugin ${GAZEBO_LIBRARIES})
 ament_target_dependencies(hospital_actor_plugin gazebo_ros rclcpp nav_msgs geometry_msgs std_srvs)
-install(TARGETS hospital_actor_plugin LIBRARY DESTINATION lib)
+add_library(pedestrian_plugin SHARED src/pedestrian_plugin.cpp)
+target_compile_features(pedestrian_plugin PUBLIC cxx_std_17)
+target_include_directories(pedestrian_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(pedestrian_plugin ${GAZEBO_LIBRARIES})
+ament_target_dependencies(pedestrian_plugin gazebo_ros rclcpp nav_msgs)
+add_library(lidar_body_plugin SHARED src/lidar_body_plugin.cpp)
+target_compile_features(lidar_body_plugin PUBLIC cxx_std_17)
+target_include_directories(lidar_body_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(lidar_body_plugin ${GAZEBO_LIBRARIES})
+install(TARGETS hospital_actor_plugin pedestrian_plugin lidar_body_plugin LIBRARY DESTINATION lib)
 install(PROGRAMS following_study/hospital_follower.py DESTINATION lib/${PROJECT_NAME})
 
 # Python paketi kur
@@ -34,6 +43,8 @@ install(PROGRAMS
   scripts/record_clip.py
   scripts/evaluate_system.py
   scripts/verify_hospital_tracking.py
+  scripts/lidar_view.py
+  scripts/record_lidar.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

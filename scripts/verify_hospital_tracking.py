@@ -33,15 +33,16 @@ def centreline_error(x,y):
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--gap',type=float,required=True,choices=[0.6,1.2,2.0])
+parser.add_argument('--mode',choices=['path','direct'],default='path')
 parser.add_argument('--timeout',type=float,default=240)
 parser.add_argument('--camera-traffic',action='store_true')
 args=parser.parse_args()
-output=Path.home()/'ros2_ws/results/hospital_tracking'/f'gap_{args.gap:.1f}'
+output=Path.home()/'ros2_ws/results/hospital_tracking'/(f'gap_{args.gap:.1f}'+('_direct' if args.mode=='direct' else ''))
 output.mkdir(parents=True,exist_ok=True)
 log=(output/'launch.log').open('w')
 world=Path.home()/'ros2_ws/src/following_study/worlds/hospital_world.world'
 process=subprocess.Popen(['ros2','launch','following_study','simulation.launch.py',
-                          'gui:=false',f'world:={world}',f'target_gap:={args.gap}'],
+                          'gui:=false',f'world:={world}',f'target_gap:={args.gap}',f'follow_mode:={args.mode}'],
                          stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
 rclpy.init()
 node=Node('hospital_tracking_verification',parameter_overrides=[Parameter('use_sim_time',value=True)])
@@ -90,7 +91,7 @@ finally:
 with (output/'trace.csv').open('w') as f:
     writer=csv.writer(f);writer.writerow(['sim_time','person_x','person_y','person_yaw','person_speed',
           'robot_x','robot_y','robot_yaw','robot_speed','measured_gap','gap_error','cross_track','reported_gap','person_stamp','robot_stamp']);writer.writerows(rows)
-result={'target_gap':args.gap,'mission_completed':completed,'samples':len(rows),'camera_messages':cameras,
+result={'target_gap':args.gap,'follow_mode':args.mode,'mission_completed':completed,'samples':len(rows),'camera_messages':cameras,
         'received_report_messages':received.get('reported_gap',0),
         'reported_gap_comparison_is_diagnostic':True}
 if rows:
@@ -107,7 +108,8 @@ if rows:
                   max_cross_track=float(np.max(a[:,11])),
                   reported_gap_agrees=bool(np.nanmax(np.abs(a[1:,9]-a[1:,12]))<.15))
     result['passed']=bool(completed and all(p['samples']>10 and p['max_abs_error']<.15 for p in (result[k] for k in phases))
-                          and result['max_cross_track']<.35 and abs(result['final_gap']-args.gap)<.04
+                          # Direct mode cuts the corner by design; path deviation is only reported.
+                          and (args.mode=='direct' or result['max_cross_track']<.35) and abs(result['final_gap']-args.gap)<.04
                           and result['received_report_messages']>0 and bool(np.isfinite(a[-1,12]))
                           and (not args.camera_traffic or all(cameras.get(c,0)>5 for c in ['rear','overview'])))
 else:result['passed']=False

@@ -1,13 +1,34 @@
 #!/usr/bin/env python3
-"""Follow a walking actor in 2-D using odometry and its recorded breadcrumb path."""
+"""Follow a walking actor in 2-D using odometry.
+
+follow_mode selects only the steering target; gap and speed rules are shared:
+  path    steer along the person's recorded breadcrumb path (default)
+  direct  steer towards the person's current position
+
+Yielding: pedestrians on /pedestrians/odom that are about to cross in front of the
+robot limit its speed so that it stops yield_margin before their path. After that
+the robot speeds up with at most accel_limit until the target gap is restored, and
+also slows down with at most accel_limit while it closes in on the person again.
+yield_style 'smooth' uses these parameters; 'late' brakes late and hard and speeds up
+abruptly (LATE_YIELD), but still stops before the pedestrian's path.
+Without pedestrians the behaviour is unchanged.
+
+LiDAR brake (lidar_brake, off by default): uses only /scan. The nearest point in the
+strip straight ahead of the robot limits the forward speed so that it stops
+lidar_stop before it. It stops the robot but does not steer around obstacles. If
+no scan arrives for 0.5 s, the robot does not drive forward.
+"""
 from collections import deque
 import math
+import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from rcl_interfaces.msg import SetParametersResult
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Bool, Float64
 
 
@@ -19,18 +40,30 @@ def clamp(value, lower, upper):
     return max(lower, min(upper, value))
 
 
+LATE_YIELD = (0.2, 2.5)   # stop margin [m], acceleration [m/s^2]
+
+
 class HospitalFollower(Node):
     def __init__(self):
         super().__init__('follower_node')
         defaults = {'target_gap': 1.2, 'robot_front': 0.70, 'person_radius': 0.225,
                     'kp_gap': 2.0, 'lookahead': 0.70, 'v_max': 1.15, 'w_max': 1.3,
-                    'enabled': True}
+                    'enabled': True, 'follow_mode': 'path', 'kp_direct': 2.0,
+                    'yield_enabled': True, 'yield_horizon': 3.5, 'yield_margin': 0.5,
+                    'yield_half_width': 0.85, 'accel_limit': 0.6, 'yield_style': 'smooth',
+                    'lidar_brake': False, 'lidar_x': 0.30, 'lidar_half_width': 0.40,
+                    'lidar_stop': 0.25, 'lidar_decel': 2.5}
         for name, value in defaults.items():
             self.declare_parameter(name, value)
         self.add_on_set_parameters_callback(self.validate)
         self.person = self.robot = None
         self.path = deque(maxlen=1000)
         self.person_time = self.robot_time = -1.0
+        self.pedestrians = {}      # name -> (receive time, Odometry)
+        self.obstacle, self.scan_time = float('inf'), -1.0   # LiDAR: free distance ahead, stamp
+        self.poses = deque(maxlen=60)                        # recent robot (stamp, x, y)
+        self.recovering = False    # limit acceleration until the gap is restored
+        self.last_linear, self.last_update = 0.0, None
         self.steady_since = None
         self.cmd = self.create_publisher(Twist, '/cmd_vel', 10)
         self.gap_pub = self.create_publisher(Float64, '/follower/gap', 10)
@@ -39,15 +72,28 @@ class HospitalFollower(Node):
         self.cross_pub = self.create_publisher(Float64, '/follower/cross_track', 10)
         self.create_subscription(Odometry, '/person/odom', self.on_person, 10)
         self.create_subscription(Odometry, '/robot/odom', self.on_robot, 10)
+        self.create_subscription(Odometry, '/pedestrians/odom', self.on_pedestrian, 20)
+        self.yield_pub = self.create_publisher(Bool, '/follower/yielding', 10)
+        self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+        self.lidar_pub = self.create_publisher(Float64, '/follower/lidar_distance', 10)
+        self.brake_pub = self.create_publisher(Bool, '/follower/lidar_braking', 10)
         self.create_timer(0.02, self.update)
         self.get_logger().info('Hospital 2-D follower started; surface gap is centre distance minus footprint offsets.')
 
     def validate(self, parameters):
         for p in parameters:
-            if p.name == 'enabled':
+            if p.name in ('enabled', 'yield_enabled', 'lidar_brake'):
                 if type(p.value) is not bool:
-                    return SetParametersResult(successful=False, reason='enabled must be boolean')
-            elif p.name in ('target_gap', 'robot_front', 'person_radius', 'kp_gap', 'lookahead', 'v_max', 'w_max'):
+                    return SetParametersResult(successful=False, reason=f'{p.name} must be boolean')
+            elif p.name == 'yield_style':
+                if p.value not in ('smooth', 'late'):
+                    return SetParametersResult(successful=False, reason='yield_style must be smooth or late')
+            elif p.name == 'follow_mode':
+                if p.value not in ('path', 'direct'):
+                    return SetParametersResult(successful=False, reason='follow_mode must be path or direct')
+            elif p.name in ('target_gap', 'robot_front', 'person_radius', 'kp_gap', 'kp_direct', 'lookahead', 'v_max', 'w_max',
+                            'yield_horizon', 'yield_margin', 'yield_half_width', 'accel_limit',
+                            'lidar_x', 'lidar_half_width', 'lidar_stop', 'lidar_decel'):
                 if type(p.value) not in (int, float) or not math.isfinite(p.value) or p.value <= 0:
                     return SetParametersResult(successful=False, reason=f'{p.name} must be positive and finite')
         return SetParametersResult(successful=True)
@@ -72,6 +118,75 @@ class HospitalFollower(Node):
     def on_robot(self, msg):
         self.robot = msg
         self.robot_time = self.get_clock().now().nanoseconds * 1e-9
+        t = msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
+        if self.poses and t < self.poses[-1][0]:
+            self.poses.clear()   # simulation was reset
+        self.poses.append((t, msg.pose.pose.position.x, msg.pose.pose.position.y))
+
+    def on_pedestrian(self, msg):
+        self.pedestrians[msg.child_frame_id] = (self.get_clock().now().nanoseconds * 1e-9, msg)
+
+    def on_scan(self, msg):
+        ranges = np.asarray(msg.ranges, dtype=float)
+        angles = msg.angle_min + msg.angle_increment*np.arange(len(ranges))
+        valid = np.isfinite(ranges) & (ranges >= msg.range_min) & (ranges <= msg.range_max)
+        forward = ranges[valid]*np.cos(angles[valid])
+        side = ranges[valid]*np.sin(angles[valid])
+        lane = (forward > 0) & (np.abs(side) <= self.get_parameter('lidar_half_width').value)
+        # Distance from the robot's front edge, like the following gap.
+        offset = self.get_parameter('lidar_x').value-self.get_parameter('robot_front').value
+        self.obstacle = max(0.0, float(forward[lane].min())+offset) if lane.any() else float('inf')
+        self.scan_time = msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
+        self.lidar_pub.publish(Float64(data=self.obstacle))
+
+    def lidar_limit(self, now):
+        """Highest forward speed that still stops lidar_stop before the nearest point."""
+        age = now-self.scan_time
+        if self.scan_time < 0 or not -0.1 <= age < 0.5 or not self.poses:
+            return 0.0
+        # Distance driven since the scan: odometry, then the last command up to now.
+        t, x, y = np.array(self.poses).T
+        travelled = (math.hypot(x[-1]-np.interp(self.scan_time, t, x),
+                                y[-1]-np.interp(self.scan_time, t, y)) +
+                     max(0.0, self.last_linear)*clamp(now-t[-1], 0.0, 0.1))
+        free = max(0.0, self.obstacle-travelled-self.get_parameter('lidar_stop').value)
+        return math.sqrt(2*self.get_parameter('lidar_decel').value*free)
+
+    def yield_settings(self):
+        if self.get_parameter('yield_style').value == 'late':
+            return LATE_YIELD
+        return self.get_parameter('yield_margin').value, self.get_parameter('accel_limit').value
+
+    def yield_limit(self, now, pose, heading):
+        """Highest speed that still stops before a pedestrian about to cross ahead."""
+        front = self.get_parameter('robot_front').value
+        radius = self.get_parameter('person_radius').value
+        half = self.get_parameter('yield_half_width').value
+        horizon = self.get_parameter('yield_horizon').value
+        margin, accel = self.yield_settings()
+        c, s = math.cos(heading), math.sin(heading)
+        limit = float('inf')
+        for received, msg in self.pedestrians.values():
+            if not 0 <= now-received < 0.4:
+                continue
+            p, v = msg.pose.pose, msg.twist.twist.linear.x
+            dx, dy = p.position.x-pose.position.x, p.position.y-pose.position.y
+            ahead, side = dx*c+dy*s, -dx*s+dy*c
+            direction = yaw(p.orientation)-heading
+            v_ahead, v_side = v*math.cos(direction), v*math.sin(direction)
+            if abs(side) <= half:
+                wait = 0.0
+            elif side*v_side < 0 and abs(v_side) > 0.1:
+                wait = (abs(side)-half)/abs(v_side)   # time until they enter the robot's lane
+            else:
+                continue
+            crossing = ahead+v_ahead*wait
+            # A crossing point beside or behind the robot cannot be cleared by braking.
+            if wait > horizon or crossing < front:
+                continue
+            free = max(0.0, crossing-radius-front-margin)
+            limit = min(limit, math.sqrt(2*accel*free))
+        return limit
 
     def pursuit(self, x, y, lookahead):
         points = list(self.path)
@@ -102,6 +217,7 @@ class HospitalFollower(Node):
         if (not self.person or not self.robot or not self.get_parameter('enabled').value
                 or not 0 <= now-self.person_time < 0.4 or not 0 <= now-self.robot_time < 0.4):
             self.cmd.publish(command)
+            self.last_linear, self.last_update = 0.0, now
             return
         pp, rp = self.person.pose.pose, self.robot.pose.pose
         dx, dy = pp.position.x-rp.position.x, pp.position.y-rp.position.y
@@ -109,23 +225,56 @@ class HospitalFollower(Node):
         error = gap-self.get_parameter('target_gap').value
         speed = max(0.0, self.person.twist.twist.linear.x)
         lookahead = self.get_parameter('lookahead').value
+        direct = self.get_parameter('follow_mode').value == 'direct'
+        # The path distance is published in both modes; only the target differs.
         tx, ty, cross = self.pursuit(rp.position.x, rp.position.y, lookahead)
+        if direct:
+            tx, ty = pp.position.x, pp.position.y
         heading = yaw(rp.orientation)
         alpha = math.atan2(ty-rp.position.y, tx-rp.position.x)-heading
         alpha = math.atan2(math.sin(alpha), math.cos(alpha))
         linear = clamp(speed+self.get_parameter('kp_gap').value*error, 0, self.get_parameter('v_max').value)
         linear *= max(0.0, math.cos(alpha))
+        yielding = False
+        if self.get_parameter('yield_enabled').value and self.pedestrians:
+            limit = self.yield_limit(now, rp, heading)
+            yielding = limit < linear
+            linear = min(linear, limit)
+        if yielding:
+            self.recovering = True
+        elif self.recovering and abs(error) < 0.05:
+            self.recovering = False
+        if self.recovering:
+            dt = max(0.0, now-self.last_update) if self.last_update is not None else 0.0
+            accel, kp = self.yield_settings()[1], self.get_parameter('kp_gap').value
+            linear = min(linear, max(0.0, self.last_linear)+accel*dt)
+            # Catching up: above this error, kp_gap alone would brake harder than accel.
+            if error > accel/kp**2:
+                linear = min(linear, speed+math.sqrt(2*accel*(error-accel/(2*kp**2))))
+        braking = False
+        if self.get_parameter('lidar_brake').value:
+            limit = self.lidar_limit(now)
+            braking = limit < linear
+            if braking:
+                linear = limit
+                self.recovering = True   # start again gradually
         length = max(0.15, math.hypot(tx-rp.position.x, ty-rp.position.y))
-        angular = 2*linear*math.sin(alpha)/length
+        if direct:
+            angular = self.get_parameter('kp_direct').value*alpha
+        else:
+            angular = 2*linear*math.sin(alpha)/length
         if abs(alpha) > 0.8:
             angular = 1.8*alpha
         if speed < 0.01 and error < -0.02:
             # Permit restoring a larger gap after the person has stopped.
             linear = max(-0.25, 0.7*error)
-            delta = yaw(pp.orientation)-heading
+            delta = alpha if direct else yaw(pp.orientation)-heading
             angular = 1.5*math.atan2(math.sin(delta), math.cos(delta))
         elif speed < 0.01 and abs(error) < 0.015:
             linear = angular = 0.0
+        self.last_linear, self.last_update = float(linear), now
+        self.yield_pub.publish(Bool(data=yielding))
+        self.brake_pub.publish(Bool(data=braking))
         command.linear.x = float(linear)
         command.angular.z = float(clamp(angular, -self.get_parameter('w_max').value, self.get_parameter('w_max').value))
         self.cmd.publish(command)

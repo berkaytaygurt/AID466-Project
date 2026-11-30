@@ -1,0 +1,42 @@
+material HospitalLife/ward_103
+{
+ technique { pass { lighting off
+ texture_unit { texture ward_103.png }
+ } }
+}
+
+material HospitalLife/laboratory
+{
+ technique { pass { lighting off
+ texture_unit { texture laboratory.png }
+ } }
+}
+
+material HospitalLife/intensive_care
+{
+ technique { pass { lighting off
+ texture_unit { texture intensive_care.png }
+ } }
+}
+
+material HospitalLife/radiology
+{
+ technique { pass { lighting off
+ texture_unit { texture radiology.png }
+ } }
+}
+
+material HospitalLife/ward_104
+{
+ technique { pass { lighting off
+ texture_unit { texture ward_104.png }
+ } }
+}
+
+material HospitalLife/emergency
+{
+ technique { pass { lighting off
+ texture_unit { texture emergency.png }
+ } }
+}
+
