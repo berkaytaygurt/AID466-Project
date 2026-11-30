@@ -71,7 +71,7 @@ STORY_SPEED, STORY_HEAD_TURN = 0.8, 0.8     # m/s ve m (baş dönüşü 1 s sür
 SHIFT_OUT, SHIFT_BACK, SHIFT = (12.4, 15.0), (17.8, 20.4), -1.0
 PAUSE_AT, PAUSE_TIME = (9.2, 0.0), 2.2      # önünden geçen kişiye yol verme
 # Tamamen arkaya bakılan yerler (başlangıç ve bitiş konumu)
-STORY_GLANCES = [((7.7, 0), (8.2, 0)), ((10.8, 0), (12.2, 0)), ((17.6, SHIFT), (19.6, None)),
+STORY_GLANCES = [((7.7, 0), (8.2, 0)), ((10.8, 0), (12.2, 0)), ((16.2, SHIFT), (19.6, None)),
                  ('turn', 1.6, 5.0), ((24, 8.6), (24, 17.0))]
 STORY_PEOPLE = [
     ('front_person', 'nurse_green', 0.8, '7.6 0', [(10.5, -3.0), (10.5, 3.2)]),

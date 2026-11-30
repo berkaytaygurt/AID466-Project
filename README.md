@@ -158,12 +158,19 @@ Yayalar, kişi belirli noktalara gelince yürümeye başlar; her koşuda aynı h
 3. Köşe dönülür.
 4. Hemşire kişi ile robotun arasından geçer; robot yol verip hedef mesafeye döner.
 
-Dört video çekilir ve her karşılaştırmada tek şey değişir: 0,6 / 1,2 / 2,0 m (`yield_style:=smooth`) ve 1,2 m (`yield_style:=late`). 1,2 m `smooth` videosu iki karşılaştırmada da kullanılır.
+Beş video vardır. Ankette bir kişiye en fazla dördü gösterilir:
+
+- **A, B, C (mesafe):** 0,6 / 1,2 / 2,0 m, `yield_style:=smooth`.
+- **E (önerilen ek karşılaştırma, B ile):** 1,2 m, `avoid_style:=late`. Karşıdan gelen doktora son anda yol verir.
+- **D (diğer seçenek, B ile):** 1,2 m, `yield_style:=late`. Hemşireye geç ve ani yol verir.
+
+**Karşıdan gelene yol verme (`avoid_style`):** Varsayılan `early`, kişinin geçtiği yolu izler; robot zamanında sağa geçer. `late` ise kendi şeridinde karşıdan biri gelince düz gider. Robotun önü ile yaya arasında `avoid_distance` (varsayılan 1,8 m) kalınca kişinin yoluna sertçe döner. Doktorun konumu simülasyondan alınır. Dikkat: Gazebo olmadan yapılan hesapta `avoid_distance` 1,4 m veya daha küçükken robot doktora çarptı. 1,8 m, Gazebo'da 1,2 m takipte birer kez denendi: robot doktora `early` ile en fazla 0,45 m, `late` ile 0,20 m yaklaştı. Başka takip mesafelerinde denenmedi.
 
 ```bash
 ./aid466 sim world:=hospital_story.world target_gap:=1.2 yield_style:=smooth v_max:=2.0 lockstep:=true
 ./aid466 video --gap 1.2 --segment story                  # kişinin gözünden
 ./aid466 video --gap 1.2 --segment story --camera third   # dışarıdan
+# Son anda dönme: sim komutuna avoid_style:=late ekleyin; dosya adında _avoidlate bulunur
 ```
 
 Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Robot kişiye yetişirken de `smooth` için en fazla yaklaşık 0,6 m/s² ile yavaşlamayı hedefler. Her kayıt için simülasyonu yeniden başlatın. Dördüncü olayda mesafe bilerek arttığından bu kayıtta mesafe RMSE sınırı uygulanmaz; hedefin ±10 cm içinde geçen süre yazdırılır. Rota, duraklama, arkaya bakış ve insanlar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*` ve `PAUSE_*` değerlerinden gelir. Duraklama yalnız bu sahnede vardır.
@@ -181,11 +188,11 @@ Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_ma
 - **Görüntü (`lidar_view`, varsayılan `false`):** Solda o anki tarama, sağda boş/dolu alan haritası görünür. Harita `/map` (`nav_msgs/OccupancyGrid`, 5 cm) olarak da yayınlanır. Haritada insanların konumu kullanılmaz, ama robotun kendi konumu simülasyondan alınır; bu yüzden SLAM değildir. Robot haritayı yol bulmak için kullanmaz. `ros2 run following_study lidar_view.py --save KLASÖR`, kapanırken haritayı `harita.pgm` ve `harita.yaml` olarak kaydeder.
 - Kişi takibi ve yol verme hâlâ simülasyondaki konumlarla çalışır.
 
-**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,8 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 1,7 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. LiDAR sahnesi Docker'da denenmedi.
+**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,0 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 0,9 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. `avoid_style:=late` frenle denenmedi. LiDAR sahnesi Docker'da denenmedi.
 
 ### Radarlı videolar
 
-`videolar/radarli/` klasöründe dört ana videonun (kişinin gözünden) radarlı kopyası vardır. Videolar 1600×720, 25 fps ve 45 saniyedir. Soldaki 320 piksellik şeritte LiDAR (üstte) ve harita (altta) vardır, şeridin altı siyahtır. Sağda ana video kırpılmadan, 1280×720 boyutunda görünür. Radar, LiDAR'lı sahnede fren kapalıyken ayrıca kaydedilmiştir; `kisinin_gozunden` ve `disaridan` klasörlerindeki ana videolar değişmemiştir. **Radarlı videoları katılımcılara göstermeyin:** mesafe ekranda yazar.
+`videolar/radarli/` klasöründe beş ana videonun (kişinin gözünden) radarlı kopyası vardır. Videolar 1600×720, 25 fps ve 45 saniyedir. Soldaki 320 piksellik şeritte LiDAR (üstte) ve harita (altta) vardır, şeridin altı siyahtır. Sağda ana video kırpılmadan, 1280×720 boyutunda görünür. Radar, LiDAR'lı sahnede fren kapalıyken ayrıca kaydedilmiştir; `kisinin_gozunden` ve `disaridan` klasörlerindeki ana videolar değişmemiştir. **Radarlı videoları katılımcılara göstermeyin:** mesafe ekranda yazar.
 
 Önce radar ve harita ayrı bir videoya kaydedilir. Simülasyonu yeniden başlatın ve hemen ardından diğer iki komutu ayrı terminallerde çalıştırın:
 
@@ -195,7 +202,7 @@ Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_ma
 ./aid466 exec ros2 run following_study record_lidar.py
 ```
 
-Kayıtta fren kapalı olmalıdır, çünkü ana videolarda fren yoktur. Geç ve ani video için `yield_style:=late` ekleyin.
+Kayıtta fren kapalı olmalıdır, çünkü ana videolarda fren yoktur. Geç ve ani video için `yield_style:=late`, son anda dönülen video için `avoid_style:=late` ekleyin.
 
 Sonra radar küçültülüp ana videonun soluna konur. Ana video yaklaşık bir kare geç başladığı için radarın ilk karesi atlanır:
 

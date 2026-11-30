@@ -90,6 +90,12 @@ def generate_launch_description():
                                             description='smooth: erken ve yumuşak, late: geç ve ani')
     v_max_arg      = DeclareLaunchArgument('v_max', default_value='1.15',
                                            description='Hastane robotunun hız sınırı (m/s); hikâye: 2.0')
+    avoid_style_arg = DeclareLaunchArgument('avoid_style', default_value='early',
+                                            choices=['early', 'late'],
+                                            description='Karşıdan biri gelince early: zamanında, '
+                                                        'late: son anda kenara çekil')
+    avoid_distance_arg = DeclareLaunchArgument('avoid_distance', default_value='1.8',
+                                               description='late: kaç metre kala dönmeye başlasın')
     lidar_brake_arg = DeclareLaunchArgument('lidar_brake', default_value='false',
                                             choices=['true', 'false'],
                                             description='LiDAR önünde engel görünce robot dursun '
@@ -181,6 +187,9 @@ def generate_launch_description():
                      'follow_mode': LaunchConfiguration('follow_mode'),
                      'yield_style': LaunchConfiguration('yield_style'),
                      'v_max': ParameterValue(LaunchConfiguration('v_max'), value_type=float),
+                     'avoid_style': LaunchConfiguration('avoid_style'),
+                     'avoid_distance': ParameterValue(LaunchConfiguration('avoid_distance'),
+                                                      value_type=float),
                      'lidar_brake': ParameterValue(LaunchConfiguration('lidar_brake'),
                                                    value_type=bool),
                      'yield_enabled': ParameterValue(LaunchConfiguration('yield_enabled'),
@@ -206,6 +215,8 @@ def generate_launch_description():
         yield_arg,
         yield_style_arg,
         v_max_arg,
+        avoid_style_arg,
+        avoid_distance_arg,
         lidar_brake_arg,
         lidar_view_arg,
         model_path,

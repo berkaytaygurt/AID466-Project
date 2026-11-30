@@ -18,7 +18,8 @@ Dört olayın birleştiği anket videosu (45 s) için world:=hospital_story.worl
 - Kayıt, kişi seçilen bölümün başlangıç noktasına gelince başlar (SEGMENTS).
   Bütün videolarda aynı nokta kullanıldığı için kişinin yolu ve arka plan aynıdır.
 - Hedef mesafe ve takip yöntemi (path/direct) kontrolcüden okunur. direct
-  videolarının adında "_direct", geç yol verme videolarında "_late" bulunur.
+  videolarının adında "_direct", geç yol verme videolarında "_late",
+  son anda kenara çekilme videolarında "_avoidlate" bulunur.
 - Kareler görüntünün simülasyon zaman damgasına göre seçilir; video gerçek hızda
   oynar ve tam DURATION saniyedir. Görüntünün üstüne yazı yazılmaz.
 - Her karenin mesafesi odometriden hesaplanıp CSV'ye yazılır.
@@ -88,17 +89,19 @@ def route_error(x, y):
 
 
 def controller_settings(node, timeout):
-    """Çalışan kontrolcünün (target_gap, follow_mode, yield_style, v_max) değerleri; okunamazsa None."""
+    """Çalışan kontrolcünün (target_gap, follow_mode, yield_style, v_max, avoid_style)
+    değerleri; okunamazsa None."""
     client = node.create_client(GetParameters, '/follower_node/get_parameters')
     if not client.wait_for_service(timeout_sec=timeout):
         return None
     future = client.call_async(GetParameters.Request(
-        names=['target_gap', 'follow_mode', 'yield_style', 'v_max']))
+        names=['target_gap', 'follow_mode', 'yield_style', 'v_max', 'avoid_style']))
     rclpy.spin_until_future_complete(node, future, timeout_sec=timeout)
-    if not future.done() or len(future.result().values) != 4:
+    if not future.done() or len(future.result().values) != 5:
         return None
-    gap, mode, style, v_max = future.result().values
-    return gap.double_value, mode.string_value, style.string_value, v_max.double_value
+    gap, mode, style, v_max, avoid = future.result().values
+    return (gap.double_value, mode.string_value, style.string_value, v_max.double_value,
+            avoid.string_value)
 
 
 class ClipRecorder(Node):
@@ -320,6 +323,7 @@ def main():
                         f'gap_{args.gap:.1f}m' + ('_direct' if mode == 'direct' else '') +
                         ('_late' if args.segment in ('scene', 'story') and settings and
                          settings[2] == 'late' else '') +
+                        ('_avoidlate' if settings and settings[4] == 'late' else '') +
                         ('_third' if args.camera == 'third' else ''))
     node.set_output(base)
     if settings is None:
