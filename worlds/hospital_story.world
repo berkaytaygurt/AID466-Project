@@ -2631,7 +2631,7 @@
       <static>true</static>
     </include>
     <include>
-      <uri>model://hospital_marble_hd2</uri>
+      <uri>model://hospital_marble_hd2_cargo</uri>
       <name>study_robot</name>
       <pose>1.0 0 0.02 0 0 0</pose>
       <static>false</static>
@@ -2775,7 +2775,7 @@
         </glances>
         <camera_eye_offset>.12</camera_eye_offset>
         <camera_back_offset>.10</camera_back_offset>
-        <camera_pitch>0.5235987755982988</camera_pitch>
+        <camera_pitch>0.5934119457</camera_pitch>
       </plugin>
     </actor>
     <model name="reception_sign">
@@ -3265,7 +3265,7 @@
           <always_on>true</always_on>
           <update_rate>25</update_rate>
           <camera>
-            <horizontal_fov>1.92</horizontal_fov>
+            <horizontal_fov>1.570796</horizontal_fov>
             <image>
               <width>1280</width>
               <height>720</height>

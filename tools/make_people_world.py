@@ -12,6 +12,9 @@ Ana sahne değişmez. Üretilenler:
 - hospital_cameras.world (mesafe ve takip yolu videoları): koridorda yürüyen insanlar,
   tabelalar ve eşyalar. Hiç kimse kişi ile robotun arasına girmez.
 - hospital_people.world (yol verme videoları): aynı hastane + araya giren hemşire
+- hospital_story.world ve hospital_lidar.world: robot bir çanta ve küçük bir kutu taşır
+  (models/hospital_marble_hd2_cargo). Kişinin gözündeki kamera 90 derece geniştir ve 34 derece
+  aşağı bakar (STORY_CAMERA); diğer sahnelerde 110 derece ve 30 derecedir.
 - hospital_lidar.world: hospital_story.world ile aynı sahne, ama robotta LiDAR vardır
   (models/hospital_marble_hd2_lidar). Gazebo'daki yürüyen insanların çarpışma gövdesi
   olmadığı için LiDAR onları göremez. Bu sahnede her insanı görünmez bir silindir izler;
@@ -80,9 +83,14 @@ STORY_PEOPLE = [
     BACKGROUND[1], BACKGROUND[2],            # arkadaki ziyaretçi ve karşıdan gelen hasta
 ]
 
+# --- Hikâye sahnesinde kişinin gözündeki kamera: yatay açı ve aşağı eğim (derece) ---
+STORY_CAMERA = (90, 34)
+
 # --- LiDAR ---
 ROBOT_URI = '<uri>model://hospital_marble_hd2</uri>'
+CARGO_URI = '<uri>model://hospital_marble_hd2_cargo</uri>'
 LIDAR_X, LIDAR_Z = 0.30, 0.55               # robot gövdesine göre LiDAR'ın yeri (m)
+LIDAR_DECK = 0.29                           # LiDAR'ın altındaki gövdenin üst yüzeyi (m)
 PERSON_RADIUS = 0.225                       # hospital_follower.py ile aynı
 
 # ad, başlık, alt başlık, x, y, z, yön (0: -y, pi/2: +x, pi: +y, -pi/2: -x yönüne bakar)
@@ -215,7 +223,7 @@ LIDAR = '''      <visual name="lidar_visual">
         <geometry>
           <cylinder>
             <radius>0.025</radius>
-            <length>0.10</length>
+            <length>{mount_len}</length>
           </cylinder>
         </geometry>
         <material>
@@ -255,6 +263,45 @@ LIDAR = '''      <visual name="lidar_visual">
           <frame_name>lidar</frame_name>
         </plugin>
       </sensor>
+'''
+
+CARGO = '''      <visual name="cargo_bag">
+        <pose>-0.08 -0.06 0.50 0 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.36</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.18 0.36 1</ambient>
+          <diffuse>0.12 0.22 0.45 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cargo_bag_handle">
+        <pose>-0.08 -0.06 0.615 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 0.035 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.06 1</ambient>
+          <diffuse>0.07 0.07 0.08 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cargo_box">
+        <pose>-0.10 0.16 0.45 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.20 0.15 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.80 0.72 0.55 1</ambient>
+          <diffuse>0.85 0.77 0.60 1</diffuse>
+        </material>
+      </visual>
 '''
 
 LIDAR_BODY = '''    <model name="{name}_lidar_body">
@@ -512,6 +559,17 @@ def story_text(text):
         if text.count(old) != 1:
             raise SystemExit(f'Beklenen satır bulunamadı veya birden fazla: {old}')
         text = text.replace(old, new)
+    rig = text.index('<model name="person_camera_rig">')
+    fov = '<horizontal_fov>1.92</horizontal_fov>'
+    if text.find(fov, rig) < 0 or text.count(ROBOT_URI) != 1:
+        raise SystemExit('Kişi kamerası veya robot bulunamadı')
+    at = text.find(fov, rig)
+    text = (text[:at] + f'<horizontal_fov>{math.radians(STORY_CAMERA[0]):.6f}</horizontal_fov>' +
+            text[at + len(fov):]).replace(ROBOT_URI, CARGO_URI)
+    old = '<camera_pitch>0.5235987755982988</camera_pitch>'
+    if text.count(old) != 1:
+        raise SystemExit('Kamera eğimi bulunamadı')
+    text = text.replace(old, f'<camera_pitch>{math.radians(STORY_CAMERA[1]):.10f}</camera_pitch>')
     pause = route_position(points, PAUSE_AT)
     text = insert_before(text, '        <camera_eye_offset>',
                          f'        <pauses>\n          <pause>{pause:.4f} {PAUSE_TIME}</pause>\n'
@@ -548,11 +606,25 @@ def write_world(name, glances, people):
     print(f'Yazıldı: {WORLDS / name}')
 
 
-def write_lidar_robot():
-    """Robot modelini kopyalayıp LiDAR ekler; 3B parçalar asıl modelden okunur."""
+def write_cargo_robot():
+    """Robot modelini kopyalayıp üstüne çanta ve kutu koyar (yalnız görüntü, çarpışma yok)."""
     text = (ROOT / 'models' / 'hospital_marble_hd2' / 'model.sdf').read_text(encoding='utf-8')
-    text = insert_before(text, '      <gravity>false</gravity>\n',
-                         LIDAR.format(x=LIDAR_X, z=LIDAR_Z, mount_z=LIDAR_Z - 0.08))
+    text = insert_before(text, '      <gravity>false</gravity>\n', CARGO)
+    folder = ROOT / 'models' / 'hospital_marble_hd2_cargo'
+    write_text(folder / 'model.sdf', text)
+    write_text(folder / 'model.config',
+               '<?xml version="1.0"?>\n<model><name>MARBLE HD2 carrying a bag</name><version>1.0</version>'
+               '<sdf version="1.6">model.sdf</sdf><description>hospital_marble_hd2 with a bag and a small box '
+               '(visuals only); generated by tools/make_people_world.py</description></model>\n')
+    return text
+
+
+def write_lidar_robot(cargo):
+    """Çantalı robota LiDAR ekler; 3B parçalar asıl modelden okunur."""
+    top = LIDAR_Z - 0.035                      # LiDAR'ın alt yüzü
+    text = insert_before(cargo, '      <gravity>false</gravity>\n',
+                         LIDAR.format(x=LIDAR_X, z=LIDAR_Z, mount_z=(top + LIDAR_DECK) / 2,
+                                      mount_len=round(top - LIDAR_DECK, 3)))
     folder = ROOT / 'models' / 'hospital_marble_hd2_lidar'
     write_text(folder / 'model.sdf', text)
     write_text(folder / 'model.config',
@@ -564,9 +636,9 @@ def write_lidar_robot():
 def write_lidar_world():
     """Hikâye sahnesine LiDAR'lı robotu ve insanların LiDAR gövdelerini ekler."""
     text = (WORLDS / 'hospital_story.world').read_text(encoding='utf-8')
-    if text.count(ROBOT_URI) != 1:
-        raise SystemExit('Robot modeli bulunamadı')
-    text = text.replace(ROBOT_URI, '<uri>model://hospital_marble_hd2_lidar</uri>')
+    if text.count(CARGO_URI) != 1:
+        raise SystemExit('Çantalı robot modeli bulunamadı')
+    text = text.replace(CARGO_URI, '<uri>model://hospital_marble_hd2_lidar</uri>')
     people = [('person', (4.0, 0.0))] + [(p[0], p[4][0]) for p in STORY_PEOPLE]
     text = insert_before(text, '    <model name="person_camera_rig">\n', ''.join(
         LIDAR_BODY.format(name=n, x=x, y=y, radius=PERSON_RADIUS) for n, (x, y) in people))
@@ -580,7 +652,7 @@ def main():
     write_world('hospital_cameras.world', GLANCES_CAMERAS, BACKGROUND)
     write_world('hospital_people.world', GLANCES_PEOPLE, BACKGROUND + CROSSING)
     write_world('hospital_story.world', STORY_GLANCES, STORY_PEOPLE)
-    write_lidar_robot()
+    write_lidar_robot(write_cargo_robot())
     write_lidar_world()
 
 

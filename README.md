@@ -91,7 +91,7 @@ Ayarlar [worlds/hospital_world.world](worlds/hospital_world.world) içindeki `ho
 | `camera_back_offset` | Başın arkasına doğru kamera ofseti, metre. |
 | `camera_pitch` | Aşağı bakış açısı, radyan. `0` yatay, `0.5236` yaklaşık 30° (0,6 m'de robotun önü de görünür). |
 
-Kamera bu modelde yaklaşık **1,66 m** yüksektedir. `person_camera_rig` sensörünün `horizontal_fov` alanı **1.92 radyan**, yaklaşık **110°** görüş açısıdır. Kamera pozu her karede eklenti tarafından güncellendiğinden açı ayarı için eklentinin `camera_pitch` değerini kullanın.
+Kamera bu modelde yaklaşık **1,66 m** yüksektedir. `person_camera_rig` sensörünün `horizontal_fov` alanı **1.92 radyan**, yaklaşık **110°** görüş açısıdır. Hikâye sahnelerinde (`hospital_story.world`, `hospital_lidar.world`) ise **90°** ve **34°** aşağı eğim kullanılır (`tools/make_people_world.py` içindeki `STORY_CAMERA`). 110° robotu olduğundan uzak gösterdiği için daraltıldı; 75°'de robot, hemşireye yol verip geride kalınca görüntüden çıkıyordu. Kamera pozu her karede eklenti tarafından güncellendiğinden açı ayarı için eklentinin `camera_pitch` değerini kullanın.
 
 **Panel kendi hızını gönderir:** [scripts/demo_panel.py](scripts/demo_panel.py) içindeki `PERSON_SPEED = 0.8`, panelde Yürüt seçiliyken world dosyasındaki başlangıç hızının yerine geçer. Panel ile farklı hız istiyorsanız bu değeri değiştirip paneli yeniden açın.
 
@@ -173,7 +173,7 @@ Beş video vardır. Ankette bir kişiye en fazla dördü gösterilir:
 # Son anda dönme: sim komutuna avoid_style:=late ekleyin; dosya adında _avoidlate bulunur
 ```
 
-Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Robot kişiye yetişirken de `smooth` için en fazla yaklaşık 0,6 m/s² ile yavaşlamayı hedefler. Her kayıt için simülasyonu yeniden başlatın. Dördüncü olayda mesafe bilerek arttığından bu kayıtta mesafe RMSE sınırı uygulanmaz; hedefin ±10 cm içinde geçen süre yazdırılır. Rota, duraklama, arkaya bakış ve insanlar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*` ve `PAUSE_*` değerlerinden gelir. Duraklama yalnız bu sahnede vardır.
+Robot bu sahnede bir çanta ve küçük bir kutu taşır (`models/hospital_marble_hd2_cargo`, yalnız görüntü; çarpışma ve ağırlık yoktur). Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Robot kişiye yetişirken de `smooth` için en fazla yaklaşık 0,6 m/s² ile yavaşlamayı hedefler. Her kayıt için simülasyonu yeniden başlatın. Dördüncü olayda mesafe bilerek arttığından bu kayıtta mesafe RMSE sınırı uygulanmaz; hedefin ±10 cm içinde geçen süre yazdırılır. Rota, duraklama, arkaya bakış ve insanlar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*` ve `PAUSE_*` değerlerinden gelir. Duraklama yalnız bu sahnede vardır.
 
 ## LiDAR, fren ve harita
 
@@ -188,7 +188,7 @@ Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_ma
 - **Görüntü (`lidar_view`, varsayılan `false`):** Solda o anki tarama, sağda boş/dolu alan haritası görünür. Harita `/map` (`nav_msgs/OccupancyGrid`, 5 cm) olarak da yayınlanır. Haritada insanların konumu kullanılmaz, ama robotun kendi konumu simülasyondan alınır; bu yüzden SLAM değildir. Robot haritayı yol bulmak için kullanmaz. `ros2 run following_study lidar_view.py --save KLASÖR`, kapanırken haritayı `harita.pgm` ve `harita.yaml` olarak kaydeder.
 - Kişi takibi ve yol verme hâlâ simülasyondaki konumlarla çalışır.
 
-**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,0 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 0,9 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. `avoid_style:=late` frenle denenmedi. LiDAR sahnesi Docker'da denenmedi.
+**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,6 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 1,6 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. `avoid_style:=late` frenle denenmedi. LiDAR sahnesi Docker'da denenmedi.
 
 ### Radarlı videolar
 

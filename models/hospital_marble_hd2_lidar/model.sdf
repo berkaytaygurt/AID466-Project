@@ -91,6 +91,43 @@
         </material>
         <pose>0 0 0 0 0 -1.5707963267948966</pose>
       </visual>
+      <visual name="cargo_bag">
+        <pose>-0.08 -0.06 0.50 0 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.11</radius>
+            <length>0.36</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.18 0.36 1</ambient>
+          <diffuse>0.12 0.22 0.45 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cargo_bag_handle">
+        <pose>-0.08 -0.06 0.615 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 0.035 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.06 1</ambient>
+          <diffuse>0.07 0.07 0.08 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cargo_box">
+        <pose>-0.10 0.16 0.45 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.20 0.15 0.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.80 0.72 0.55 1</ambient>
+          <diffuse>0.85 0.77 0.60 1</diffuse>
+        </material>
+      </visual>
       <visual name="lidar_visual">
         <pose>0.3 0 0.55 0 0 0</pose>
         <geometry>
@@ -105,11 +142,11 @@
         </material>
       </visual>
       <visual name="lidar_mount">
-        <pose>0.3 0 0.47000000000000003 0 0 0</pose>
+        <pose>0.3 0 0.40249999999999997 0 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.025</radius>
-            <length>0.10</length>
+            <length>0.225</length>
           </cylinder>
         </geometry>
         <material>
