@@ -149,67 +149,69 @@ Yayalar, kişi belirli noktalara gelince yürümeye başlar; her koşuda aynı h
 
 **Yol verme:** `smooth` yayanın yoluna 0,5 m kala durur ve en fazla 0,6 m/s² ile hızlanır. `late` geç ve sert durur (0,2 m, 2,5 m/s²), aniden hızlanır. `yield_enabled:=false` yol vermeyi kapatır. Yaya konumları simülasyondan hatasız alınır (`/pedestrians/odom`); yol verme kamera veya LiDAR kullanmaz. Yol verirken mesafe bilerek arttığı için `--segment scene` kaydında mesafe RMSE sınırı uygulanmaz. Yaya yoksa davranış değişmez.
 
-## Hikâye videoları (45 s)
+## Hikâye videoları (40 s)
 
-`hospital_story.world` dört olayı tek rotada birleştirir:
+`hospital_story.world` üç olayı tek rotada birleştirir:
 
-1. Biri kişinin önünden geçer; kişi yaklaşık 2,2 s durup yol verir, robot da arkasında durur.
-2. Karşıdan bir doktor gelir; kişi 1 m sağa geçer, robot onun izini takip eder.
-3. Köşe dönülür.
-4. Hemşire kişi ile robotun arasından geçer; robot yol verip hedef mesafeye döner.
+1. Bir hemşire önünde yatak iterek kişinin önünden geçer. Kişi yaklaşık 3,2 s durup yol verir, robot da arkasında durur.
+2. Karşıdan bir doktor gelir. Kişi 1 m sağa geçer, robot onun izini takip eder.
+3. Köşe dönülür. Son koridorda bir ziyaretçi ve serum askısıyla yürüyen bir hasta vardır.
 
-Beş video vardır. Ankette bir kişiye en fazla dördü gösterilir:
+Ankette üç mesafe gösterilir: 0,6 / 1,2 / 2,0 m. Her mesafe üç görünümle çekilir:
 
-- **A, B, C (mesafe):** 0,6 / 1,2 / 2,0 m, `yield_style:=smooth`.
-- **E (önerilen ek karşılaştırma, B ile):** 1,2 m, `avoid_style:=late`. Karşıdan gelen doktora son anda yol verir.
-- **D (diğer seçenek, B ile):** 1,2 m, `yield_style:=late`. Hemşireye geç ve ani yol verir.
+| Klasör (`videolar/`) | Sahne | Kamera |
+|---|---|---|
+| `1_surekli_arkaya_bakan/` | `hospital_story_surekli.world` | Kişinin gözü, hep arkaya bakar (önerideki tasarım) |
+| `2_ara_ara_arkaya_bakan/` | `hospital_story.world` | Kişinin gözü, belli anlarda arkaya bakar (önerideki yedek plan) |
+| `3_disaridan/` | `hospital_story.world` | Dışarıdan (sunum için) |
+| `4_radarli/` | `hospital_lidar.world` + 1 numaralı video | LiDAR ve harita solda (sunum için) |
 
-**Karşıdan gelene yol verme (`avoid_style`):** Varsayılan `early`, kişinin geçtiği yolu izler; robot zamanında sağa geçer. `late` ise kendi şeridinde karşıdan biri gelince düz gider. Robotun önü ile yaya arasında `avoid_distance` (varsayılan 1,8 m) kalınca kişinin yoluna sertçe döner. Doktorun konumu simülasyondan alınır. Dikkat: Gazebo olmadan yapılan hesapta `avoid_distance` 1,4 m veya daha küçükken robot doktora çarptı. 1,8 m, Gazebo'da 1,2 m takipte birer kez denendi: robot doktora `early` ile en fazla 0,45 m, `late` ile 0,20 m yaklaştı. Başka takip mesafelerinde denenmedi.
+`videolar/demo.mp4` hocanın istediği 71 saniyelik demo videosudur (İngilizce). Hangi kişi kamerasının ankette kullanılacağına pilotta karar verilir. Sürekli arkaya bakan görünümde yatak iten hemşire görünmez.
 
 ```bash
-./aid466 sim world:=hospital_story.world target_gap:=1.2 yield_style:=smooth v_max:=2.0 lockstep:=true
+./aid466 sim world:=hospital_story.world target_gap:=1.2 v_max:=2.0 lockstep:=true
 ./aid466 video --gap 1.2 --segment story                  # kişinin gözünden
 ./aid466 video --gap 1.2 --segment story --camera third   # dışarıdan
-# Son anda dönme: sim komutuna avoid_style:=late ekleyin; dosya adında _avoidlate bulunur
+# Sürekli arkaya bakan görünüm için world:=hospital_story_surekli.world
 ```
 
-Robot bu sahnede bir çanta ve küçük bir kutu taşır (`models/hospital_marble_hd2_cargo`, yalnız görüntü; çarpışma ve ağırlık yoktur). Kişi bu sahnede 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Robot kişiye yetişirken de `smooth` için en fazla yaklaşık 0,6 m/s² ile yavaşlamayı hedefler. Her kayıt için simülasyonu yeniden başlatın. Dördüncü olayda mesafe bilerek arttığından bu kayıtta mesafe RMSE sınırı uygulanmaz; hedefin ±10 cm içinde geçen süre yazdırılır. Rota, duraklama, arkaya bakış ve insanlar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*` ve `PAUSE_*` değerlerinden gelir. Duraklama yalnız bu sahnede vardır.
+Robot bir çanta ve küçük bir kutu taşır (`models/hospital_marble_hd2_cargo`, yalnız görüntü; çarpışma ve ağırlık yoktur). Kişinin gözündeki kamera 90° geniştir ve 34° aşağı bakar. Kişi 0,8 m/s yürür. Robot geride kalınca yetişebilsin diye `v_max:=2.0` gerekir; kayıt kodu bunu kontrol eder. Her kayıt için simülasyonu yeniden başlatın. Yatak ve serum askısı `src/attach_plugin.cpp` ile sahiplerine bağlı hareket eder. Rota, duraklama, arkaya bakış, insanlar ve eşyalar `tools/make_people_world.py` içindeki `STORY_*`, `SHIFT_*`, `PAUSE_*` ve `CARRIED` değerlerinden gelir.
+
+**Ölçülen mesafe (her mesafe birer kez, 40 s, dış kamera kaydının her karesi):** RMSE 0,6 / 1,2 / 2,0 m için 1,7 / 1,8 / 2,0 cm. En büyük sapma 4,8 cm; robot sürenin tamamında hedefin ±10 cm içindeydi. Bir mesafenin üç kaydı (iki kişi kamerası, bir dış kamera) karşılaştırıldı; robot yolu birbirinden en fazla 2 cm farklı olan kayıtlar kullanıldı. Bilgisayar yüklüyken bir kayıtta takip anlık bozulabildiği için bu kontrol önemlidir.
+
+**Kodda kalan ek seçenekler (ankette yok):** `yield_style:=late` robotun önüne çıkana geç ve ani yol vermesini, `avoid_style:=late` (`avoid_distance`, varsayılan 1,8 m) karşıdan gelene son anda yol vermesini sağlar. Bunlar önceki, hemşirenin araya girdiği sahnede denendi; bu sahnede denenmedi.
 
 ## LiDAR, fren ve harita
 
-`hospital_lidar.world`, hikâye sahnesinin LiDAR'lı kopyasıdır. Robotun önünde 2B LiDAR vardır (`/scan`, 10 Hz, 720 ışın, 360°, 12 m, 1 cm gürültü). Anket videoları LiDAR'sız `hospital_story.world` ile çekilir.
+`hospital_lidar.world`, hikâye sahnesinin LiDAR'lı kopyasıdır. Robotun önünde 2B LiDAR vardır (`/scan`, 10 Hz, 720 ışın, 360°, 12 m, 1 cm gürültü). Anket videoları LiDAR'sız sahnelerle çekilir.
 
 ```bash
 ./aid466 sim world:=hospital_lidar.world target_gap:=1.2 v_max:=2.0 lidar_brake:=true lidar_view:=true
 ```
 
-- **İnsanlar:** Gazebo'da yürüyen insanların çarpışma gövdesi yoktur, bu yüzden LiDAR onları göremez. Bu sahnede her insanı görünmez bir silindir (yarıçap 0,225 m) izler. Silindir robotu itmez. LiDAR kolları ve bacakları değil, bu silindiri görür. Robotun direği de LiDAR'ın görüşünü kapatmaz.
-- **Fren (`lidar_brake`, varsayılan `false`):** Yalnız `/scan` kullanır. Robotun önündeki 0,8 m genişliğindeki şeritte engel varsa robot 0,25 m kala durmayı hedefler. 0,5 s tarama gelmezse ileri gitmez. Engelin etrafından dolaşmaz ve costmap kullanmaz. Geri giderken çalışmaz.
-- **Görüntü (`lidar_view`, varsayılan `false`):** Solda o anki tarama, sağda boş/dolu alan haritası görünür. Harita `/map` (`nav_msgs/OccupancyGrid`, 5 cm) olarak da yayınlanır. Haritada insanların konumu kullanılmaz, ama robotun kendi konumu simülasyondan alınır; bu yüzden SLAM değildir. Robot haritayı yol bulmak için kullanmaz. `ros2 run following_study lidar_view.py --save KLASÖR`, kapanırken haritayı `harita.pgm` ve `harita.yaml` olarak kaydeder.
-- Kişi takibi ve yol verme hâlâ simülasyondaki konumlarla çalışır.
+- **İnsanlar:** Gazebo'da yürüyen insanların çarpışma gövdesi yoktur, bu yüzden LiDAR onları göremez. Bu sahnede her insanı görünmez bir silindir (yarıçap 0,225 m) izler. Silindir robotu itmez. İtilen yatak ve serum askısı ise gerçek nesnedir ve LiDAR'da görünür.
+- **Fren (`lidar_brake`, varsayılan `false`):** Yalnız `/scan` kullanır. Robotun önündeki 0,8 m genişliğindeki şeritte engel varsa robot 0,25 m kala durmayı hedefler. 0,5 s tarama gelmezse ileri gitmez. Engelin etrafından dolaşmaz ve costmap kullanmaz.
+- **Görüntü (`lidar_view`, varsayılan `false`):** Solda o anki tarama, sağda boş/dolu alan haritası görünür. Harita `/map` (`nav_msgs/OccupancyGrid`, 5 cm) olarak da yayınlanır. Robotun kendi konumu simülasyondan alınır; bu yüzden SLAM değildir. `lidar_view.py --lang en` yazıları İngilizce yapar, `--save KLASÖR` kapanırken haritayı kaydeder.
+- Kişi takibi ve yol verme simülasyondaki konumlarla çalışır.
 
-**Testler (her durum bir kez):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. LiDAR'lı sahnede fren kapalıyken robotun konumu ana videolardan en fazla 1,6 cm farklıydı. Fren açıkken üç `smooth` ayarda fark en fazla 1,6 cm oldu. `late` ayarında ise fark 3,5 cm'ye, en sert fren yaklaşık 2,8'den 3,6 m/s²'ye çıktı. Bu yüzden anket videolarında fren kullanılmaz. `avoid_style:=late` frenle denenmedi. LiDAR sahnesi Docker'da denenmedi.
+**Fren testi (her durum bir kez, önceki sahnede):** Robotun yoluna sabit bir kutu konunca, fren kapalıyken (1,2 m) robot kutuya çarptı. Fren açıkken 0,6 / 1,2 / 2,0 m takipte kutuya 25,3 / 26,4 / 26,5 cm kala durdu; en sert fren 3,5–5,2 m/s² oldu. Anket videolarında fren kullanılmaz. LiDAR sahnesi Docker'da denenmedi.
 
 ### Radarlı videolar
 
-`videolar/radarli/` klasöründe beş ana videonun (kişinin gözünden) radarlı kopyası vardır. Videolar 1600×720, 25 fps ve 45 saniyedir. Soldaki 320 piksellik şeritte LiDAR (üstte) ve harita (altta) vardır, şeridin altı siyahtır. Sağda ana video kırpılmadan, 1280×720 boyutunda görünür. Radar, LiDAR'lı sahnede fren kapalıyken ayrıca kaydedilmiştir; `kisinin_gozunden` ve `disaridan` klasörlerindeki ana videolar değişmemiştir. **Radarlı videoları katılımcılara göstermeyin:** mesafe ekranda yazar.
-
-Önce radar ve harita ayrı bir videoya kaydedilir. Simülasyonu yeniden başlatın ve hemen ardından diğer iki komutu ayrı terminallerde çalıştırın:
+`videolar/4_radarli/` klasöründeki videolar 1600×720, 25 fps ve 40 saniyedir. Soldaki 320 piksellik şeritte LiDAR (üstte) ve harita (altta) vardır. Sağda sürekli arkaya bakan video kırpılmadan görünür. Radar, LiDAR'lı sahnede fren kapalıyken ayrıca kaydedilir; robotun konumu ana videodan en fazla 0,6 cm farklıdır. **Radarlı videoları katılımcılara göstermeyin:** mesafe ekranda yazar.
 
 ```bash
 ./aid466 headless world:=hospital_lidar.world target_gap:=1.2 v_max:=2.0 lockstep:=true
-./aid466 exec ros2 run following_study lidar_view.py
+./aid466 exec ros2 run following_study lidar_view.py --lang en
 ./aid466 exec ros2 run following_study record_lidar.py
 ```
-
-Kayıtta fren kapalı olmalıdır, çünkü ana videolarda fren yoktur. Geç ve ani video için `yield_style:=late`, son anda dönülen video için `avoid_style:=late` ekleyin.
 
 Sonra radar küçültülüp ana videonun soluna konur. Ana video yaklaşık bir kare geç başladığı için radarın ilk karesi atlanır:
 
 ```bash
 ffmpeg -i ana_video.mp4 -i radar_harita.mp4 -filter_complex \
   "[0:v]pad=1600:720:320:0:black[a];[1:v]trim=start_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=1,crop=360:720:0:0,scale=320:640[r];[a][r]overlay=0:0" \
-  -frames:v 1125 -c:v libx264 -pix_fmt yuv420p -crf 18 radarli.mp4
+  -frames:v 1000 -c:v libx264 -pix_fmt yuv420p -crf 18 radarli.mp4
 ```
 
 ## Diğer world dosyaları
@@ -241,6 +243,7 @@ Hastane eklentisini içeren world otomatik olarak yeni 2B kontrolcüyü seçer. 
 ├── scripts/lidar_view.py                # LiDAR görüntüsü ve boş/dolu alan haritası
 ├── scripts/record_lidar.py              # Ayrı radar ve harita videosu
 ├── src/lidar_body_plugin.cpp            # LiDAR'ın insanları görmesi için görünmez gövde
+├── src/attach_plugin.cpp                # Yatağı ve serum askısını insanla birlikte taşır
 ├── scripts/verify_hospital_tracking.py  # Bir tam rotanın bağımsız ölçümü
 ├── tools/                              # Sahne üretimi ve koridor doğrulaması
 ├── HOSPITAL_ASSETS.md                   # Model kaynakları/lisanslar/uyarlamalar

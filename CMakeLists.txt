@@ -24,7 +24,11 @@ add_library(lidar_body_plugin SHARED src/lidar_body_plugin.cpp)
 target_compile_features(lidar_body_plugin PUBLIC cxx_std_17)
 target_include_directories(lidar_body_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
 target_link_libraries(lidar_body_plugin ${GAZEBO_LIBRARIES})
-install(TARGETS hospital_actor_plugin pedestrian_plugin lidar_body_plugin LIBRARY DESTINATION lib)
+add_library(attach_plugin SHARED src/attach_plugin.cpp)
+target_compile_features(attach_plugin PUBLIC cxx_std_17)
+target_include_directories(attach_plugin PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(attach_plugin ${GAZEBO_LIBRARIES})
+install(TARGETS hospital_actor_plugin pedestrian_plugin lidar_body_plugin attach_plugin LIBRARY DESTINATION lib)
 install(PROGRAMS following_study/hospital_follower.py DESTINATION lib/${PROJECT_NAME})
 
 # Python paketi kur

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LiDAR görüntüsünü ve haritayı ana videodan ayrı bir videoya kaydeder.
 
-Video ana videolarla aynı boyutta (1280x720), 25 fps ve 45 saniyedir; kişi aynı noktaya
+Video ana videolarla aynı boyutta (1280x720), 25 fps ve 40 saniyedir; kişi aynı noktaya
 (x=6,9 m) gelince başlar. Arka plan siyahtır: sol üstte LiDAR, sol altta harita (ikisi de
 360x360) vardır. İstenirse kırpılır veya ana videonun üstüne konur.
 
@@ -110,7 +110,7 @@ class Recorder(Node):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--duration', type=float, default=45.0, help='Süre (s)')
+    parser.add_argument('--duration', type=float, default=40.0, help='Süre (s)')
     parser.add_argument('--output', default='~/ros2_ws/results/videos/radar_harita.mp4')
     parser.add_argument('--timeout', type=float, default=400.0, help='En uzun bekleme (s)')
     args = parser.parse_args(remove_ros_args(sys.argv)[1:])

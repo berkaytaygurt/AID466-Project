@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """worlds/hospital_world.world dosyasından "yaşayan hastane" sahnelerini üretir.
 
-hospital_story.world (anket videoları) dört olayı tek rotada birleştirir:
-1. Biri kişinin önünden geçer; kişi durup yol verir.
+hospital_story.world (anket videoları) üç olayı tek rotada birleştirir:
+1. Bir hemşire önünde yatak iterek kişinin önünden geçer; kişi durup yol verir.
 2. Karşıdan biri gelir; kişi sağa geçip yol verir.
 3. Köşe dönülür.
-4. Hemşire kişi ile robotun arasından geçer; robot yol verir.
+Kişi ara ara arkaya bakar. hospital_story_surekli.world aynı sahnedir, ama kişi hep arkaya bakar.
 
 Ana sahne değişmez. Üretilenler:
 - models/hospital_life: kıyafet renkleri değiştirilmiş insanlar ve yeni tabelalar
@@ -72,14 +72,13 @@ CROSSING = [('crossing_person', 'nurse', 0.8, '17.4 0', [(18.0, -3.0), (18.0, 3.
 STORY_SPEED, STORY_HEAD_TURN = 0.8, 0.8     # m/s ve m (baş dönüşü 1 s sürer)
 # Kişi x=4'ten başlar. Sağa geçiş: SHIFT_OUT boyunca y=-1'e iner, SHIFT_BACK boyunca döner.
 SHIFT_OUT, SHIFT_BACK, SHIFT = (12.4, 15.0), (17.8, 20.4), -1.0
-PAUSE_AT, PAUSE_TIME = (9.2, 0.0), 2.2      # önünden geçen kişiye yol verme
+PAUSE_AT, PAUSE_TIME = (9.2, 0.0), 3.2      # yatak iten hemşireye yol verme
 # Tamamen arkaya bakılan yerler (başlangıç ve bitiş konumu)
 STORY_GLANCES = [((7.7, 0), (8.2, 0)), ((10.8, 0), (12.2, 0)), ((16.2, SHIFT), (19.6, None)),
                  ('turn', 1.6, 5.0), ((24, 8.6), (24, 17.0))]
 STORY_PEOPLE = [
-    ('front_person', 'nurse_green', 0.8, '7.6 0', [(10.5, -3.0), (10.5, 3.2)]),
+    ('front_person', 'nurse_green', 0.75, '6.5 0', [(10.5, -4.5), (10.5, 3.2)]),
     ('meeting_doctor', 'doctor', 0.7, '11.6 0', [(22.3, 0.0), (5.0, 0.0)]),
-    ('crossing_person', 'nurse', 1.2, '24 8.4', [(28.0, 9.75), (22.75, 9.75)]),
     BACKGROUND[1], BACKGROUND[2],            # arkadaki ziyaretçi ve karşıdan gelen hasta
 ]
 
@@ -92,6 +91,13 @@ CARGO_URI = '<uri>model://hospital_marble_hd2_cargo</uri>'
 LIDAR_X, LIDAR_Z = 0.30, 0.55               # robot gövdesine göre LiDAR'ın yeri (m)
 LIDAR_DECK = 0.29                           # LiDAR'ın altındaki gövdenin üst yüzeyi (m)
 PERSON_RADIUS = 0.225                       # hospital_follower.py ile aynı
+
+# Bir insanla birlikte hareket eden eşyalar (yalnız hikâye sahneleri):
+# ad, model, insan, önünde (m), solunda (m), yön farkı (rad)
+CARRIED = [
+    ('pushed_bed', 'hospital_bed', 'front_person', 1.45, 0.0, 0.0),        # hemşirenin ittiği yatak
+    ('patient_iv_stand', 'hospital_iv_stand', 'oncoming_patient', 0.15, -0.38, 0.0),
+]
 
 # ad, başlık, alt başlık, x, y, z, yön (0: -y, pi/2: +x, pi: +y, -pi/2: -x yönüne bakar)
 SIGNS = [
@@ -327,6 +333,27 @@ LIDAR_BODY = '''    <model name="{name}_lidar_body">
       </plugin>
     </model>
 '''
+
+
+def carried(people):
+    """CARRIED eşyalarını, sahibi olan insanın başlangıç yerine göre model olarak yazar."""
+    rows = {p[0]: p[4] for p in people}
+    out = ''
+    for name, model, owner, ahead, left, turn in CARRIED:
+        if owner not in rows:
+            continue
+        (x0, y0), (x1, y1) = rows[owner][:2]
+        h = math.atan2(y1 - y0, x1 - x0)
+        x = x0 + ahead * math.cos(h) - left * math.sin(h)
+        y = y0 + ahead * math.sin(h) + left * math.cos(h)
+        sdf = (ROOT / 'models' / model / 'model.sdf').read_text(encoding='utf-8')
+        link = re.search(r'<link .*?</link>', sdf, re.S).group(0)
+        out += (f'    <model name="{name}">\n      <static>true</static>\n'
+                f'      <pose>{x:.3f} {y:.3f} 0 0 0 {h + turn:.6f}</pose>\n      {link}\n'
+                f'      <plugin name="{name}_attach" filename="libattach_plugin.so">\n'
+                f'        <actor>{owner}</actor>\n        <forward>{ahead}</forward>\n'
+                f'        <left>{left}</left>\n        <yaw>{turn}</yaw>\n      </plugin>\n    </model>\n')
+    return out
 
 
 def write_text(path, text):
@@ -587,7 +614,7 @@ def use_person_skin(text):
     return text.replace(old, '<skin>\n        <filename>model://hospital_life/meshes/person.dae</filename>')
 
 
-def write_world(name, glances, people):
+def write_world(name, glances, people, always_back=False):
     text = (WORLDS / 'hospital_world.world').read_text(encoding='utf-8')
     # Takip edilen kişi de ayakkabılı modeli kullanır; yürüme animasyonu aynıdır.
     text = use_person_skin(text)
@@ -595,9 +622,10 @@ def write_world(name, glances, people):
         text, glances = story_text(text)
     block = '        <glances>\n' + ''.join(
         f'          <glance>{a} {b}</glance>\n' for a, b in glances) + '        </glances>\n'
-    text = insert_before(text, '        <camera_eye_offset>', block)
+    if not always_back:      # <glances> yoksa kamera hep arkaya bakar
+        text = insert_before(text, '        <camera_eye_offset>', block)
     text = insert_before(text, '    <model name="person_camera_rig">\n',
-                         decoration() + actors(people) + RIG)
+                         decoration() + actors(people) + (carried(people) if people is STORY_PEOPLE else '') + RIG)
     names = [e.get('name') or e.findtext('name') for e in ET.fromstring(text).find('world')
              if e.tag in ('model', 'actor', 'include')]
     if len(names) != len(set(names)):
@@ -652,6 +680,7 @@ def main():
     write_world('hospital_cameras.world', GLANCES_CAMERAS, BACKGROUND)
     write_world('hospital_people.world', GLANCES_PEOPLE, BACKGROUND + CROSSING)
     write_world('hospital_story.world', STORY_GLANCES, STORY_PEOPLE)
+    write_world('hospital_story_surekli.world', STORY_GLANCES, STORY_PEOPLE, always_back=True)
     write_lidar_robot(write_cargo_robot())
     write_lidar_world()
 

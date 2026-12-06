@@ -2763,7 +2763,7 @@
           <point>24.000000 20.000000 1.57079633</point>
         </route>
         <pauses>
-          <pause>5.2000 2.2</pause>
+          <pause>5.2000 3.2</pause>
         </pauses>
         <third_person>2.5 1.6 2.5</third_person>
         <glances>
@@ -3109,7 +3109,7 @@
       </link>
     </model>
     <actor name="front_person">
-      <pose>10.5 -3.0 1.075 1.5707963267948966 0 0</pose>
+      <pose>10.5 -4.5 1.075 1.5707963267948966 0 0</pose>
       <skin>
         <filename>model://hospital_life/meshes/nurse_green.dae</filename>
         <scale>1.0</scale>
@@ -3124,10 +3124,10 @@
         <auto_start>true</auto_start>
       </script>
       <plugin name="front_person_plugin" filename="libpedestrian_plugin.so">
-        <speed>0.8</speed>
-        <trigger>7.6 0</trigger>
+        <speed>0.75</speed>
+        <trigger>6.5 0</trigger>
         <route>
-          <point>10.5 -3.0</point>
+          <point>10.5 -4.5</point>
           <point>10.5 3.2</point>
         </route>
       </plugin>
@@ -3153,30 +3153,6 @@
         <route>
           <point>22.3 0.0</point>
           <point>5.0 0.0</point>
-        </route>
-      </plugin>
-    </actor>
-    <actor name="crossing_person">
-      <pose>28.0 9.75 1.075 1.5707963267948966 0 0</pose>
-      <skin>
-        <filename>model://hospital_life/meshes/nurse.dae</filename>
-        <scale>1.0</scale>
-      </skin>
-      <animation name="walking">
-        <filename>model://hospital_walking_actor/meshes/walk.dae</filename>
-        <scale>1.000000</scale>
-        <interpolate_x>true</interpolate_x>
-      </animation>
-      <script>
-        <loop>false</loop>
-        <auto_start>true</auto_start>
-      </script>
-      <plugin name="crossing_person_plugin" filename="libpedestrian_plugin.so">
-        <speed>1.2</speed>
-        <trigger>24 8.4</trigger>
-        <route>
-          <point>28.0 9.75</point>
-          <point>22.75 9.75</point>
         </route>
       </plugin>
     </actor>
@@ -3228,6 +3204,64 @@
         </route>
       </plugin>
     </actor>
+    <model name="pushed_bed">
+      <static>true</static>
+      <pose>10.500 -3.050 0 0 0 1.570796</pose>
+      <link name="body">
+      <pose>0 0 0 0 0 1.5708</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_bed/meshes/CGMVanguard.obj</uri>
+            <scale>0.01 0.01 0.01</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_bed/meshes/CGMVanguard.obj</uri>
+            <scale>0.01 0.01 0.01</scale>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+      <plugin name="pushed_bed_attach" filename="libattach_plugin.so">
+        <actor>front_person</actor>
+        <forward>1.45</forward>
+        <left>0.0</left>
+        <yaw>0.0</yaw>
+      </plugin>
+    </model>
+    <model name="patient_iv_stand">
+      <static>true</static>
+      <pose>24.720 19.350 0 0 0 -1.570796</pose>
+      <link name="body">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_iv_stand/meshes/IVStand.obj</uri>
+            <scale>0.00817 0.00817 0.00817</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://hospital_iv_stand/meshes/IVStand.obj</uri>
+            <scale>0.00817 0.00817 0.00817</scale>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+      <plugin name="patient_iv_stand_attach" filename="libattach_plugin.so">
+        <actor>oncoming_patient</actor>
+        <forward>0.15</forward>
+        <left>-0.38</left>
+        <yaw>0.0</yaw>
+      </plugin>
+    </model>
     <model name="third_person_rig">
       <static>true</static>
       <pose>10.5 1.6 2.1 0 0.3 3.141592653589793</pose>
@@ -3281,7 +3315,7 @@
     </model>
     <model name="front_person_lidar_body">
       <static>true</static>
-      <pose>10.5 -3.0 0.9 0 0 0</pose>
+      <pose>10.5 -4.5 0.9 0 0 0</pose>
       <link name="body">
         <collision name="cylinder">
           <geometry>
@@ -3321,28 +3355,6 @@
       </link>
       <plugin name="meeting_doctor_lidar_body_plugin" filename="liblidar_body_plugin.so">
         <actor>meeting_doctor</actor>
-      </plugin>
-    </model>
-    <model name="crossing_person_lidar_body">
-      <static>true</static>
-      <pose>28.0 9.75 0.9 0 0 0</pose>
-      <link name="body">
-        <collision name="cylinder">
-          <geometry>
-            <cylinder>
-              <radius>0.225</radius>
-              <length>1.7</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <contact>
-              <collide_without_contact>true</collide_without_contact>
-            </contact>
-          </surface>
-        </collision>
-      </link>
-      <plugin name="crossing_person_lidar_body_plugin" filename="liblidar_body_plugin.so">
-        <actor>crossing_person</actor>
       </plugin>
     </model>
     <model name="visitor_behind_lidar_body">

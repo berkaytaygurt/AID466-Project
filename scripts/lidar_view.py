@@ -48,6 +48,14 @@ ROBOT_FRONT, ROBOT_REAR, ROBOT_HALF = 0.70, 0.52, 0.335
 MAP_VIEW = (-2.0, -9.0, 32.0)               # m, haritada gösterilen x0, y0 ve kenar
 LANE_HALF, LANE_LENGTH = 0.40, 1.5          # fren şeridi (hospital_follower.py ile aynı en)
 PANEL, VIEW = 720, 6.0                      # piksel; LiDAR görüntüsünün yarıçapı (m)
+TEXT = {
+    'tr': dict(scan='LiDAR taraması', near='Önde en yakın nokta', none='engel yok', rings='Halkalar 1 m aralıklı, robot yukarı bakıyor',
+               brake='FREN', map="LiDAR'dan çıkarılan harita", key1='Koyu gri: boş   Beyaz: dolu   Siyah: görülmedi',
+               key2='Turuncu: o anki tarama   Mavi: robotun yolu', comma=True),
+    'en': dict(scan='LiDAR scan', near='Nearest point ahead', none='none', rings='Rings every 1 m, robot faces up',
+               brake='BRAKE', map='Map built from the LiDAR', key1='Dark grey: free   White: occupied   Black: not seen',
+               key2='Orange: current scan   Blue: robot path', comma=False),
+}
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
@@ -93,7 +101,8 @@ class GridMap:
 
 class LidarView(Node):
 
-    def __init__(self, window, save):
+    def __init__(self, window, save, lang='tr'):
+        self.t = TEXT[lang]
         super().__init__('lidar_view')
         self.window, self.save = window, save
         self.grid = GridMap()
@@ -213,13 +222,14 @@ class LidarView(Node):
         image[:84], image[-40:] = 0, 0
         # Fren şeridindeki en yakın nokta; hospital_follower.py ile aynı hesap, aynı tarama.
         lane_hit = hits & (forward > LIDAR_X) & (np.abs(left) <= LANE_HALF)
-        near = (f'{max(0.0, forward[lane_hit].min() - ROBOT_FRONT):.2f} m'.replace('.', ',')
-                if lane_hit.any() else 'engel yok')
-        rows = [(14, 4, 'LiDAR taraması', 0, (240, 250, 250)),
-                (14, 46, f'Önde en yakın nokta: {near}', 1, (200, 225, 225)),
-                (14, PANEL - 34, 'Halkalar 1 m aralıklı, robot yukarı bakıyor', 2, (170, 195, 195))]
+        near = f'{max(0.0, forward[lane_hit].min() - ROBOT_FRONT):.2f} m' if lane_hit.any() else self.t['none']
+        if self.t['comma']:
+            near = near.replace('.', ',')
+        rows = [(14, 4, self.t['scan'], 0, (240, 250, 250)),
+                (14, 46, f"{self.t['near']}: {near}", 1, (200, 225, 225)),
+                (14, PANEL - 34, self.t['rings'], 2, (170, 195, 195))]
         if self.braking:
-            rows.append((PANEL - 130, 4, 'FREN', 0, (255, 100, 100)))
+            rows.append((PANEL - 150, 4, self.t['brake'], 0, (255, 100, 100)))
         rows += [(c + 5, c - int(r * s) + 2, f'{r} m', 2, (160, 190, 190)) for r in (2, 4)]
         return self.text(image, rows)
 
@@ -253,9 +263,9 @@ class LidarView(Node):
         image[:oy], image[oy + size:] = 0, 0
         image[:, :ox], image[:, ox + size:] = 0, 0
         return self.text(image, [
-            (14, 4, "LiDAR'dan çıkarılan harita", 0, (240, 250, 250)),
-            (14, PANEL - 70, 'Koyu gri: boş   Beyaz: dolu   Siyah: görülmedi', 2, (200, 215, 215)),
-            (14, PANEL - 36, 'Turuncu: o anki tarama   Mavi: robotun yolu', 2, (200, 215, 215))])
+            (14, 4, self.t['map'], 0, (240, 250, 250)),
+            (14, PANEL - 70, self.t['key1'], 2, (200, 215, 215)),
+            (14, PANEL - 36, self.t['key2'], 2, (200, 215, 215))])
 
     def finish(self):
         if not self.save or self.frame is None:
@@ -278,11 +288,12 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--window', action='store_true', help='Görüntüyü pencerede göster')
     parser.add_argument('--save', metavar='KLASÖR', help='Kapanırken haritayı bu klasöre yaz')
+    parser.add_argument('--lang', choices=list(TEXT), default='tr', help='Görüntüdeki yazıların dili')
     args = parser.parse_args(remove_ros_args(sys.argv)[1:])
     rclpy.init(args=sys.argv, signal_handler_options=SignalHandlerOptions.NO)
     signal.signal(signal.SIGTERM, signal.default_int_handler)   # kapanırken harita kaydedilsin
     signal.signal(signal.SIGINT, signal.default_int_handler)
-    node = LidarView(args.window, os.path.expanduser(args.save) if args.save else None)
+    node = LidarView(args.window, os.path.expanduser(args.save) if args.save else None, args.lang)
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

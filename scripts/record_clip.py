@@ -12,7 +12,7 @@ Dönüşü çekmek için kişi x=17 m'ye gelmeden:
 Yürüyen insanlar ve köşe dönüşü için world:=hospital_people.world ile:
     ros2 run following_study record_clip.py --gap 1.2 --segment scene [--camera third]
 
-Dört olayın birleştiği anket videosu (45 s) için world:=hospital_story.world v_max:=2.0 ile:
+Üç olayın birleştiği anket videosu (40 s) için world:=hospital_story.world v_max:=2.0 ile:
     ros2 run following_study record_clip.py --gap 1.2 --segment story [--camera third]
 
 - Kayıt, kişi seçilen bölümün başlangıç noktasına gelince başlar (SEGMENTS).
@@ -59,7 +59,7 @@ SEGMENTS = {
     # kişinin gerçek izine göre ölçülür.
     'story': {'axis': 0, 'start': 6.9, 'line': 0.0, 'yaw': 0.0,
               'left': 14.7 + 1.5 * math.pi + 17.0, 'steady': False,
-              'duration': 45.0, 'pauses': True, 'v_max': 2.0},
+              'duration': 40.0, 'pauses': True, 'v_max': 2.0},
 }
 ROBOT_FRONT = 0.70   # hospital_follower.py ile aynı
 PERSON_RADIUS = 0.225
@@ -306,7 +306,7 @@ def main():
     parser.add_argument('--segment', choices=list(SEGMENTS), default='straight',
                         help='straight: ikinci düz koridor, turn: köşe dönüşü, '
                              'scene: yayalar ve köşe dönüşü (hospital_people.world), '
-                             'story: dört olay, 45 s (hospital_story.world)')
+                             'story: üç olay, 40 s (hospital_story.world)')
     parser.add_argument('--camera', choices=list(CAMERAS), default='rear',
                         help='rear: kişinin gözünden, third: dışarıdan')
     parser.add_argument('--timeout', type=float, default=600.0, help='En uzun bekleme (s)')
