@@ -179,6 +179,8 @@ Robot bir çanta ve küçük bir kutu taşır (`models/hospital_marble_hd2_cargo
 
 **Ölçülen mesafe (her mesafe birer kez, 40 s, dış kamera kaydının her karesi):** RMSE 0,6 / 1,2 / 2,0 m için 1,7 / 1,8 / 2,0 cm. En büyük sapma 4,8 cm; robot sürenin tamamında hedefin ±10 cm içindeydi. Bir mesafenin üç kaydı (iki kişi kamerası, bir dış kamera) karşılaştırıldı; robot yolu birbirinden en fazla 2 cm farklı olan kayıtlar kullanıldı. Bilgisayar yüklüyken bir kayıtta takip anlık bozulabildiği için bu kontrol önemlidir.
 
+**10 tekrar (video kaydı yok, normal hız, mesafeler karışık sırayla, toplam 30 çalıştırma):** RMSE 0,6 / 1,2 / 2,0 m için 1,7 / 1,8 / 2,0 cm; çalıştırmalar arasında yalnızca 0,01 cm değişti. En büyük sapma 4,8 cm; robot her çalıştırmada sürenin tamamında hedefin ±10 cm içindeydi ve ortalama 1,2 cm geride durdu. Robot hiçbir şeye çarpmadı: yürüyen insanlara en az 0,44 m, itilen yatağa en az 1,57 m, serum askısına en az 1,77 m yaklaştı (robot gövdesinden ölçüldü). Herhangi bir anda çalıştırmalar arasındaki mesafe farkı en fazla 0,8 cm oldu. Simülasyonda insanlar her seferinde aynı yolu yürüdüğü ve konumlar gürültüsüz olduğu için bu beklenen bir sonuçtur. Yani test, robotun her seferinde aynı davrandığını gösterir; gerçek dünyadaki değişkenliği göstermez.
+
 **Kodda kalan ek seçenekler (ankette yok):** `yield_style:=late` robotun önüne çıkana geç ve ani yol vermesini, `avoid_style:=late` (`avoid_distance`, varsayılan 1,8 m) karşıdan gelene son anda yol vermesini sağlar. Bunlar önceki, hemşirenin araya girdiği sahnede denendi; bu sahnede denenmedi.
 
 ## LiDAR, fren ve harita
