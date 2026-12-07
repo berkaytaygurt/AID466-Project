@@ -165,6 +165,7 @@ Ankette üç mesafe gösterilir: 0,6 / 1,2 / 2,0 m. Her mesafe üç görünümle
 | `2_ara_ara_arkaya_bakan/` | `hospital_story.world` | Kişinin gözü, belli anlarda arkaya bakar (önerideki yedek plan) |
 | `3_disaridan/` | `hospital_story.world` | Dışarıdan (sunum için) |
 | `4_radarli/` | `hospital_lidar.world` + 1 numaralı video | LiDAR ve harita solda (sunum için) |
+| `5_hastane_muze/` | Ayrı sahneler (hastane, müze) | İki örnek, etiketli: `1_bekleme_*` (kişi durunca robot nerede bekliyor, 5 s), `2_saga_sola_*` (kişi sağa sola gidince robot nerede kalıyor, 6,5 s); `_tr` ve `_en`, `*_yan_yana_*` ikisi yan yana. `neden_hastanede_calisir_muzede_calismaz_*` ikisini toplayan 33 s'lik anlatım (sunum için, ankette yok) |
 
 `videolar/demo.mp4` hocanın istediği 71 saniyelik demo videosudur (İngilizce). Hangi kişi kamerasının ankette kullanılacağına pilotta karar verilir. Sürekli arkaya bakan görünümde yatak iten hemşire görünmez.
 
