@@ -1,0 +1,41 @@
+[INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-17-18-09-11-805113-e9da0ae80f42-707
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: World: /home/ros/ros2_ws/src/following_study/worlds/hospital_story.world
+[INFO] [launch.user]: study_robot: spawn=false
+[INFO] [launch.user]: person: spawn=false
+[INFO] [gzserver-1]: process started with pid [718]
+[INFO] [hospital_follower.py-2]: process started with pid [720]
+[hospital_follower.py-2] [INFO] [1797530952.195563412] [follower_node]: Hospital 2-D follower started; surface gap is centre distance minus footprint offsets.
+[gzserver-1] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+[gzserver-1] ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+[gzserver-1] AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[gzserver-1] [INFO] [1797530953.887712604] [hospital.hospital_overview_camera_ros]: Publishing camera info to [/hospital/overview/camera_info]
+[gzserver-1] [INFO] [1797530953.896258877] [hospital.hospital_corridor_camera_ros]: Publishing camera info to [/hospital/corridor/camera_info]
+[gzserver-1] [INFO] [1797530953.904852792] [third_person.third_person_rig_ros]: Publishing camera info to [/third_person/cam/camera_info]
+[gzserver-1] [INFO] [1797530953.913534364] [person.person_camera_rig_ros]: Publishing camera info to [/person/rear_cam/camera_info]
+[gzserver-1] [INFO] [1797530953.929057392] [robot.hospital_planar_base]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1797530953.930456664] [robot.hospital_planar_base]: Advertise odometry on [/robot/odom]
+[gzserver-1] [INFO] [1797530953.943709482] [person.hospital_actor]: Hospital route: 39.16 m, left turn, speed 0.80 m/s
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [hospital_follower.py-2]: sending signal 'SIGINT' to process[hospital_follower.py-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[hospital_follower.py-2] Traceback (most recent call last):
+[hospital_follower.py-2]   File "/home/ros/ros2_ws/install/following_study/lib/following_study/hospital_follower.py", line 359, in <module>
+[hospital_follower.py-2]     main()
+[hospital_follower.py-2]   File "/home/ros/ros2_ws/install/following_study/lib/following_study/hospital_follower.py", line 353, in main
+[hospital_follower.py-2]     node.destroy_node()
+[hospital_follower.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[hospital_follower.py-2]     self.destroy_service(self._services[0])
+[hospital_follower.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[hospital_follower.py-2]     service.destroy()
+[hospital_follower.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[hospital_follower.py-2]     self.__service.destroy_when_not_in_use()
+[hospital_follower.py-2] KeyboardInterrupt
+[ERROR] [hospital_follower.py-2]: process has died [pid 720, exit code -2, cmd '/home/ros/ros2_ws/install/following_study/lib/following_study/hospital_follower.py --ros-args --params-file /tmp/launch_params_92l0abri'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 718]

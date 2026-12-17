@@ -1,0 +1,4 @@
+target_gap,runs,passed,rmse_mean_cm,rmse_sd_cm,mean_error_cm,max_abs_error_cm,min_pedestrian_clearance_m
+0.6,10,10,1.57,0.01,0.81,7.29,0.09
+1.2,10,10,1.64,0.01,0.82,7.35,0.087
+2.0,10,10,1.81,0.01,0.8,7.32,0.097
