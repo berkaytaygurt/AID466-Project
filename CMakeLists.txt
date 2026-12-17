@@ -47,6 +47,7 @@ install(PROGRAMS
   scripts/record_clip.py
   scripts/evaluate_system.py
   scripts/verify_hospital_tracking.py
+  scripts/evaluate_story_runs.py
   scripts/lidar_view.py
   scripts/record_lidar.py
   DESTINATION lib/${PROJECT_NAME}

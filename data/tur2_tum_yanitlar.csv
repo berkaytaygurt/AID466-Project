@@ -1,0 +1,23 @@
+participant,timestamp,age,gender,robot_experience,attention_ok,manip,manip_correct,imagined_location,comment,gs_anxious_relaxed_1.2,gs_agitated_calm_1.2,gs_quiescent_surprised_1.2,comfort_1.2,gs_anxious_relaxed_1.3,gs_agitated_calm_1.3,gs_quiescent_surprised_1.3,comfort_1.3,appropriateness_1.2,appropriateness_1.3,rank_1.2,rank_1.3
+S01,12.12.2026 22:14:57,18,Erkek,1,1,Video 1,1,Hastanede,,3,5,2,5,2,3,4,4,2,3,1,2
+S02,12.12.2026 22:46:13,22,Erkek,2,1,Video 1,1,Hastanede,,3,2,4,4,3,4,2,5,2,3,2,1
+S03,13.12.2026 11:30:21,19,Erkek,1,1,Video 1,1,Hastanede,,3,3,1,3,4,4,1,6,2,3,2,1
+S04,13.12.2026 11:51:34,21,Erkek,3,1,Video 1,1,Hastanede,,3,4,4,5,2,3,4,4,2,3,1,2
+S05,14.12.2026 14:01:37,24,Erkek,2,1,Video 1,1,Hastanede,,3,3,3,5,3,3,2,5,3,4,1,2
+S06,14.12.2026 14:03:19,23,Erkek,3,1,Video 1,1,Okul veya üniversite binasında,,4,4,2,4,4,4,4,4,2,3,2,1
+S07,14.12.2026 16:51:38,23,Kadın,5,1,Fark görmedim,0,Hastanede,,5,5,1,7,5,5,1,7,3,3,2,1
+S08,15.12.2026 19:52:17,23,Kadın,3,0,Fark görmedim,0,Alışveriş merkezinde,,3,3,3,4,3,2,2,4,2,3,2,1
+S09,15.12.2026 20:42:52,22,Erkek,4,1,Fark görmedim,0,Hastanede,Mesafe anlaşılmıyor,4,4,2,6,5,5,1,5,2,3,2,1
+S10,15.12.2026 21:09:18,22,Erkek,4,0,Video 2,0,Hastanede,,5,5,5,6,4,4,4,7,3,5,1,2
+S11,15.12.2026 22:41:10,18,Erkek,1,1,Fark görmedim,0,Hastanede,Sanırım bir videoda daha yakın diğerinde daha uzak takip ediliyorum anladığım kadarı ile. Ancak videolardan ha,4,3,2,5,4,4,2,5,2,3,1,2
+S12,17.12.2026 00:38:39,20,Erkek,2,1,Fark görmedim,0,Alışveriş merkezinde,,4,4,5,6,4,4,5,6,2,2,1,2
+S13,17.12.2026 00:47:24,19,Kadın,2,1,Video 1,1,Hastanede,,4,4,2,3,4,4,2,5,2,3,2,1
+S14,17.12.2026 09:13:20,20,Erkek,3,1,Video 1,1,Hastanede,,3,2,4,3,3,3,4,4,2,3,2,1
+S15,17.12.2026 15:38:44,22,Belirtmek istemiyorum,1,1,Video 1,1,Hastanede,,2,1,4,1,3,3,4,3,1,1,1,2
+S16,17.12.2026 15:38:54,19,Belirtmek istemiyorum,5,1,Video 1,1,Belirli bir yer hayal etmedim,Teşekkürler kolay gelsin,3,3,2,2,3,3,3,3,1,2,2,1
+S17,17.12.2026 15:40:04,19,Erkek,4,1,Video 1,1,Hastanede,,2,2,4,2,3,3,2,3,1,2,1,2
+S18,17.12.2026 15:40:25,18,Erkek,5,1,Fark görmedim,0,Hastanede,,3,3,3,6,4,3,3,6,3,3,1,2
+S19,17.12.2026 15:47:04,18,Kadın,3,1,Video 1,1,Belirli bir yer hayal etmedim,,3,3,3,3,2,2,3,2,2,3,2,1
+S20,17.12.2026 19:51:50,23,Erkek,5,1,Fark görmedim,0,Hastanede,,4,4,3,6,4,4,3,6,3,3,1,2
+S21,17.12.2026 19:58:39,21,Belirtmek istemiyorum,3,1,Video 1,1,Hastanede,,4,4,2,6,4,4,2,6,3,3,1,2
+S22,17.12.2026 20:22:02,24,Kadın,5,1,Fark görmedim,0,Hastanede,,4,4,4,6,4,4,4,6,3,3,1,2
