@@ -12,7 +12,7 @@ No names, e-mails, student numbers or IP addresses: use participant codes P01, P
 | Column | Values | Notes |
 |---|---|---|
 | `participant` | P01, P02, ... | code only |
-| `order` | e.g. `1.2-0.6-2.0` | order the clips were shown (6 orders, rotated) |
+| `order` | e.g. `1.2-0.6-2.0` | order the clips were shown |
 | `age` | number | optional |
 | `gender` | text | optional |
 | `robot_experience` | 1-5 | prior experience with robots |

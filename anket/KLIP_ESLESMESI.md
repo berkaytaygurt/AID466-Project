@@ -8,4 +8,4 @@
 | AID466_klip_D.mp4 | 1,3 m (yalnızca 2. tur, 1,2 m ile karşılaştırma) | — |
 
 Kaynak: `videolar/1_surekli_arkaya_bakan/` (sürekli arkaya bakan görünüm, 40 sn).
-Harfler bilerek mesafe sırasında değil. Videolar ankette her katılımcıya farklı sırada gösterilir; formda "Video 1, 2, 3" diye geçer.
+Harfler bilerek mesafe sırasında değil. Videolar formda "Video 1, 2, 3" diye geçer.
